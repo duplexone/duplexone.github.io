@@ -48,50 +48,21 @@ tabs('#methods',figures.map(f=>f[0]),i=>{
   const [title,file,description]=figures[i]
   $('#explain').textContent=description
   $('#figure').alt=title+'. '+description
-  $('#full').href=$('#figure').src='assets/'+file+'.png?v=817'
+  $('#full').href=$('#figure').src='assets/'+file+'.png?v=818'
 })
 // Keep the initial HTML video playable while the manifest loads.
 async function setupDemos(){
   const player=$('#video video'), controls=$('#demos'), cues=$('#utterances')
-  const response=await fetch('video.json?v=817')
+  const response=await fetch('video.json?v=818')
   if(!response.ok)throw new Error('Demo manifest HTTP '+response.status)
   const demos=await response.json()
-  const timeline=$('#timeline'), groups=[controls,$('#choices')]
   let active
   function playAt(time){
     player.currentTime=time
     player.play().catch(()=>{}) // Native controls remain available if playback is blocked.
   }
-  function renderTrace(demo){
-    const steps=demo.trace || []
-    $('#cases .panel').hidden=!steps.length
-    $('#trace-status').hidden=!!steps.length
-    $('#trace-status').textContent='Execution trace unavailable. The recording is available above.'
-    timeline.replaceChildren(...steps.map(({seek,end,screen,action,detail})=>{
-      const row=$('#trace-step').content.firstElementChild.cloneNode(true)
-      const jump=row.querySelector('.seek')
-      jump.textContent=seek.toFixed(1)+'–'+end.toFixed(1)+' s'
-      jump.setAttribute('aria-label','Play '+demo.tab+' at '+seek+' seconds')
-      jump.onclick=()=>{
-        select(demo)
-        playAt(seek)
-        player.focus({preventScroll:true})
-        controls.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-      }
-      // Spoken stages start at the exact cue time, before rounding for display.
-      const cue=demo.utterances.find(u=>u.time===seek)
-      row.querySelector('.speech span:last-child').textContent=cue?'“'+cue.text+'”':'—'
-      row.querySelector('.screen span:last-child').textContent=screen
-      row.querySelector('strong').textContent=action
-      row.querySelector('p').textContent=detail
-      return row
-    }))
-  }
   function highlight(){
     const time=player.currentTime
-    active.trace?.forEach(({seek,end},i)=>{
-      timeline.children[i].classList.toggle('current',time>=seek && time<end)
-    })
     active.utterances.forEach(({time:start},i,list)=>{
       const current=time>=start && (!list[i+1] || time<list[i+1].time)
       cues.children[i].setAttribute('aria-current',current?'time':'false')
@@ -100,7 +71,7 @@ async function setupDemos(){
   function select(demo){
     if(active===demo)return
     active=demo
-    for(const group of groups)for(const button of group.children){
+    for(const button of controls.children){
       button.setAttribute('aria-pressed',button.dataset.demo===demo.id)
     }
     if(player.getAttribute('src')!==demo.src){
@@ -109,7 +80,6 @@ async function setupDemos(){
       player.src=demo.src
       player.load()
     }
-    renderTrace(demo)
     $('#demo-title').textContent=demo.title+' · '+Math.round(demo.duration)+' s'
     $('#demo-description').textContent=demo.description
     cues.replaceChildren(...demo.utterances.map(({time,text})=>{
@@ -122,7 +92,7 @@ async function setupDemos(){
     }))
     highlight()
   }
-  for(const group of groups)group.replaceChildren(...demos.map(demo=>{
+  controls.replaceChildren(...demos.map(demo=>{
     const button=document.createElement('button')
     button.dataset.demo=demo.id
     button.textContent=demo.tab
@@ -135,97 +105,91 @@ async function setupDemos(){
 }
 setupDemos().catch(error=>{
   $('#demos').hidden=true
-  $('#cases .panel').hidden=true
-  $('#trace-status').hidden=false
-  $('#trace-status').textContent='Execution traces could not load. The first recording is available above.'
   console.warn('Only the first demo is available.',error)
 })
 
-// Rank distinct finite values in the paper's comparison block, before formatting.
-function table(title,note,heads,rows,precision=1,scope='reproduced',featured=[],takeaway=''){
-  const columns=heads.split('|')
-  // Keep the paper's data order for scoring. Only reorder the rendered cells.
-  const order=[...featured,...columns.filter(h=>!featured.includes(h))].map(h=>columns.indexOf(h))
-  const attr=i=>featured.includes(columns[i])?' class="core-metric"':''
-  const eligible=name=>scope==='reproduced'||(scope==='policy'&&['DuplexOne SFT','DuplexOne RL'].includes(name))
-  const pool=rows.filter(([name])=>eligible(name))
-  const ranks=columns.map((h,i)=>{
-    if(!/[↑↓]$/.test(h))throw Error('Missing metric direction: '+h)
-    const values=pool.map(r=>r[i+1]).filter(Number.isFinite)
-    const direction=h.endsWith('↓')?1:-1
-    return [...new Set(values)].sort((a,b)=>direction*(a-b)).slice(0,scope==='policy'?1:2)
-  })
-  function value(name,n,i){
-    if(!Number.isFinite(n))return '—'
-    const rank=eligible(name)?ranks[i].indexOf(n):-1
-    const text=n.toFixed(Array.isArray(precision)?precision[i]:precision)
-    return rank===0?'<strong>'+text+'</strong>':rank===1?'<u>'+text+'</u>':text
+// Preserve the paper’s display precision and per-value ranks, including tied P90s.
+const benchmarks=[
+  {
+    title:'DuplexCUA-Ubuntu',
+    description:'Controlled real-time desktop evaluation on DuplexCUA-Ubuntu (N = 834 bilingual live-Ubuntu episodes, with 833 valid episodes for Duopra + GUI-Owl-1.5-8B-Instruct).',
+    takeaway:'DuplexOne RL (9.5B) ranks first with <span>56.1% overall success (Overall SR ↑)</span>, <span>55.7% full-duplex success (96.7% retention)</span>, and a <span>13.8 s median completion latency (Completion ↓)</span>—2.3–3.9× faster than 11.6B–19.0B cascade and FG–BG baselines.',
+    headers:['Paradigm','System','Params','Standard ↑','Disfluent Opening ↑','Mid-Exec. Interrupt. ↑','Interf. ↑','FD SR ↑','Ret. ↑','Overall (SR, %) ↑','Start (P50 / P90, s) ↓','Completion (P50 / P90, s) ↓'],
+    core:[9,11],
+    groups:[{rows:[
+      ["Cascade", "Qwen3-ASR/TTS + OpenCUA-7B", "11.6B", "62.4", "42.6", "15.1", "57.8", "33.9", "54.3", "39.7", "4.9 / 7.8", "44.6 / 91.3"],
+      ["Cascade", "Qwen3-ASR/TTS + GUI-Owl-1.5-8B-Instruct", "12.0B", "60.0", "37.7", "22.8", "63.0", "36.4", "60.7", "41.2", "2.9 / 7.0", "32.8 / 71.7"],
+      ["Cascade", "Qwen3-ASR/TTS + ScaleCUA-qwen3.5-osworld", "12.7B", "<strong>67.1</strong>", "<strong>54.5</strong>", "41.4", "<strong>70.4</strong>", "<u>52.1</u>", "77.7", "<u>55.2</u>", "4.6 / 8.8", "39.9 / 120.2"],
+      ["FG–BG", "Duopra + OpenCUA-7B", "17.8B", "62.9", "38.5", "18.6", "47.4", "31.8", "50.5", "38.1", "13.3 / 15.8", "53.3 / 92.4"],
+      ["FG–BG", "Duopra + GUI-Owl-1.5-8B-Instruct<sup>*</sup>", "18.3B", "53.5", "35.7", "18.0", "40.0", "29.0", "54.1", "34.0", "11.1 / 14.6", "35.9 / 75.4"],
+      ["FG–BG", "Duopra + ScaleCUA-qwen3.5-osworld", "19.0B", "<u>64.7</u>", "38.1", "29.1", "45.2", "35.7", "55.2", "41.6", "13.0 / 17.3", "45.4 / 127.4"],
+      ["FG–BG", "Gander + OpenCUA-7B", "17.8B", "55.9", "32.4", "19.3", "59.3", "32.2", "57.7", "37.1", "7.2 / 8.7", "46.2 / 73.4"],
+      ["FG–BG", "Gander + GUI-Owl-1.5-8B-Instruct", "18.3B", "51.8", "33.6", "18.6", "55.6", "31.6", "61.1", "35.7", "5.1 / 7.7", "31.4 / 64.1"],
+      ["FG–BG", "Gander + ScaleCUA-qwen3.5-osworld", "19.0B", "63.5", "45.5", "42.8", "<u>68.9</u>", "49.1", "77.3", "52.0", "6.9 / 11.1", "44.7 / 108.1"],
+      ["End-to-End", "DuplexOne SFT", "9.5B", "52.4", "41.8", "<u>46.7</u>", "54.8", "46.5", "<u>88.9</u>", "47.7", "<strong>1.8</strong> / <strong>2.3</strong>", "<strong>12.1</strong> / <strong>19.3</strong>"],
+      ["End-to-End", "DuplexOne RL", "9.5B", "57.6", "<u>51.2</u>", "<strong>54.7</strong>", "65.9", "<strong>55.7</strong>", "<strong>96.7</strong>", "<strong>56.1</strong>", "<u>1.9</u> / <strong>2.3</strong>", "<u>13.8</u> / <u>22.4</u>"]
+    ]}],
+    notes:[
+      'Success rate (SR, %) requires both a verified final OS state and compliance with the interaction rules. FD SR covers 664 full-duplex tasks. Ret. is FD SR divided by Standard, expressed as a percentage using unrounded rates.',
+      'Start and Completion show P50 / P90 seconds from the end of the last agent-directed prompt for successful episodes excluding the “stop” condition. Params counts the full speech and GUI stack. FG and BG denote the speech frontend and GUI backend.',
+      '<sup>*</sup> Duopra + GUI-Owl-1.5-8B-Instruct had 833 valid episodes.'
+    ]
+  },
+  {
+    title:'Full-Duplex-Bench v3',
+    description:'Multi-step spoken tool calling on Full-Duplex-Bench v3 (N = 100 human-recorded sessions across 79 scenarios, 4 service domains, and 12 mock APIs).',
+    takeaway:'In our reproduced LiveKit streaming evaluation, DuplexOne SFT and DuplexOne RL rank first and second across all open-weight systems with <span>56% and 55% Pass@1 ↑</span> and <span>96.0% and 94.8% Tool F1 ↑</span>.',
+    headers:['Paradigm','System','Tool F1 ↑','Args ↑','Reply ↑','Turn ↑','Pass@1 (%) ↑'],
+    core:[2,6],
+    groups:[{name:'Published results',rows:[
+      ["Proprietary", "GPT-Realtime", "87.6", "68.0", "79.2", "96", "60"],
+      ["Proprietary", "Gemini 4 Live", "—", "—", "—", "—", "59.0"],
+      ["Proprietary", "Doubao-Seed-Realtime-1.0", "—", "—", "—", "—", "56.0"],
+      ["Proprietary", "Qwen3.8-Omni-Flash-Realtime", "—", "—", "—", "—", "56.0"],
+      ["Proprietary", "Gemini 3.1 Flash Live", "81.7", "58.8", "71.8", "78", "54"],
+      ["Proprietary", "Gemini 2.5 Flash Live", "78.6", "59.3", "55.4", "92", "49"],
+      ["Proprietary", "GPT-Live-1", "—", "—", "—", "—", "45.0"],
+      ["Offline Chat<sup>*</sup>", "Realtime-Venus-Omni<sup>*</sup>", "86.0", "53.1", "—", "—", "43"],
+      ["Offline Chat<sup>*</sup>", "Realtime-Venus-Audio<sup>*</sup>", "82.0", "52.2", "—", "—", "42"],
+      ["FG–BG (3rd-party)<sup>§</sup>", "Realtime-Venus-Omni + Venus live wrapper", "5.1", "3.3", "—", "—", "1.0"],
+      ["FG–BG (3rd-party)<sup>§</sup>", "Realtime-Venus-Audio + Qwen3-8B", "9.5", "5.9", "22.9", "—", "4.7"],
+      ["End-to-End", "NemotronLabs VoiceChat-11B", "82.5", "42.2", "—", "—", "33"],
+      ["End-to-End", "Duopra Direct", "76.7", "56.2", "66.3", "—", "47.7"],
+      ["End-to-End", "MiniCPM-o 5.5 (35B-A3B, API)<sup>†</sup>", "—", "—", "—", "—", "60.0"]
+    ]},{name:'Reproduced results',rows:[
+      ["FG–BG", "Sage-Interaction + Qwen3-8B", "53.1", "30.7", "60.7", "56", "12"],
+      ["FG–BG", "Gander + Qwen3-8B", "53.1", "36.8", "47.9", "96", "28"],
+      ["End-to-End", "MiniCPM-o 4.5", "25.9", "11.3", "0.0", "84", "0"],
+      ["End-to-End", "NemotronLabs VoiceChat-11B", "68.9", "32.3", "34.0", "<strong>100</strong>", "23"],
+      ["End-to-End", "AmphionLive-1.0-9B", "71.6", "44.8", "48.0", "<strong>100</strong>", "35"],
+      ["End-to-End", "Duopra Direct", "84.6", "65.2", "73.0", "89", "50"],
+      ["End-to-End", "DuplexOne SFT", "<strong>96.0</strong>", "<strong>68.9</strong>", "<u>74.2</u>", "<u>97</u>", "<strong>56</strong>"],
+      ["End-to-End", "DuplexOne RL", "<u>94.8</u>", "<u>66.8</u>", "<strong>75.8</strong>", "95", "<u>55</u>"]
+    ]}],
+    notes:[
+      'Tool F1, Args (argument accuracy) and Reply (helpfulness and faithfulness) cover sessions with a spoken reply. Turn and Pass@1 cover all 100 sessions. All scores are percentages.',
+      'All eight reproduced systems used the same real-time LiveKit replay and mock APIs. Parakeet-TDT-0.6B-v2 transcribed recorded replies for scoring by Qwen3.8-27B at temperature 0 with thinking disabled.',
+      '<sup>*</sup> Offline chat provides the complete recording and tool schemas in one prompt. <sup>§</sup> Third-party reruns streamed audio in chunks without turn boundaries, yielding 1.0% and 4.7% Pass@1.',
+      '<sup>†</sup> MiniCPM-o 5.5 was a concurrent 35B-A3B MoE API release. Its weights were unavailable at evaluation time. Only Pass@1 was reported.'
+    ]
   }
-  const body=rows.map(([name,...scores])=>'<tr class="'+(name.startsWith('DuplexOne')?'ours':'')+'"><td>'+name+'</td>'+
-    order.map(i=>'<td'+attr(i)+'>'+value(name,scores[i],i)+'</td>').join('')+'</tr>').join('')
-  const intro=takeaway?'<p class="takeaway">'+takeaway+'</p>':''
-  return '<h3>'+title+'</h3><p>'+note+'</p>'+intro+'<div tabindex="0" class="scroll"><table aria-label="'+title+'"><thead><tr><th>System</th>'+
-    order.map(i=>'<th scope="col"'+attr(i)+'>'+columns[i]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'
-}
-const results=[
-  table('DuplexCUA-Ubuntu','The Ubuntu track of DuplexCUA-Bench covers 834 English and Chinese episodes on live OSWorld desktops.','Standard ↑|Opening ↑|Mid-task ↑|Interference ↑|FD SR ↑|Retention ↑|SR (%) ↑|Start (s) ↓|Finish (s) ↓',[
-    ['Cascade + OpenCUA',62.4,42.6,15.1,57.8,33.9,54.3,39.7,4.9,44.6],
-    ['Cascade + GUI-Owl',60,37.7,22.8,63,36.4,60.7,41.2,2.9,32.8],
-    ['Cascade + ScaleCUA',67.1,54.5,41.4,70.4,52.1,77.7,55.2,4.6,39.9],
-    ['DuoPRA + OpenCUA',62.9,38.5,18.6,47.4,31.8,50.5,38.1,13.3,53.3],
-    ['DuoPRA + GUI-Owl*',53.5,35.7,18,40,29,54.1,34,11.1,35.9],
-    ['DuoPRA + ScaleCUA',64.7,38.1,29.1,45.2,35.7,55.2,41.6,13,45.4],
-    ['Gander + OpenCUA',55.9,32.4,19.3,59.3,32.2,57.7,37.1,7.2,46.2],
-    ['Gander + GUI-Owl',51.8,33.6,18.6,55.6,31.6,61.1,35.7,5.1,31.4],
-    ['Gander + ScaleCUA',63.5,45.5,42.8,68.9,49.1,77.3,52,6.9,44.7],
-    ['DuplexOne SFT',52.4,41.8,46.7,54.8,46.5,88.9,47.7,1.8,12.1],
-    ['DuplexOne RL',57.6,51.2,54.7,65.9,55.7,96.7,56.1,1.9,13.8]
-  ],1,'reproduced',['SR (%) ↑','Finish (s) ↓'],
-    'On the two primary metrics, DuplexOne RL achieves <span>56.1% task success (SR ↑)</span> with a <span>13.8 s median completion time (Finish ↓)</span>.')+'<p class="foot">* 833 valid episodes. SR requires meeting the goal and respecting interaction constraints. Retention compares full-duplex SR (664 tasks) with standard SR (170 tasks) as a ratio. Opening covers disfluent openings and mid-task covers interruptions during execution. Rates are percentages. Start and finish are median seconds from the end of the last instruction addressed to the agent, over successful non-stop tasks. DuplexOne SFT succeeds on 398/834 tasks and RL on 468/834.</p>',
-  table('Full-Duplex-Bench v1.0','Reproduced systems only. Rates are percentages. Pause TOR measures false takeovers. Times are mean response latencies.','Handoff ↑|Handoff (s) ↓|Real pause TOR ↓|Synth. pause TOR ↓|Interrupt ↑|Interrupt (s) ↓|Overall ↑',[
-    ['Moshi-7B',100,0,100,99.27,91.5,1.219,48.06],
-    ['Freeze-Omni',56.30,.22,52.78,67.15,98.50,.559,58.72],
-    ['BayLing-Duplex',14.29,2.33,10.65,.73,99.50,1.466,75.60],
-    ['Realtime-Venus-Omni',52.94,1.48,0,1.46,55.50,1.019,76.75],
-    ['Sage-Interaction',69.75,.15,35.65,43.80,88,.294,69.58],
-    ['Gander',68.91,1.01,14.81,5.84,89,.671,84.31],
-    ['MiniCPM-o 4.5',87.39,.56,45.83,22.63,93.5,.734,78.11],
-    ['NemotronLabs VoiceChat-11B',90.76,1.35,47.69,12.41,99.50,2.652,82.54],
-    ['AmphionLive-1.0-9B',100,1.13,42.59,12.41,98.50,1.484,85.87],
-    ['DuoPRA',94.12,.51,18.98,29.20,92,.408,84.48],
-    ['DuplexOne SFT',79.83,.62,19.91,15.33,88,.291,83.15],
-    ['DuplexOne RL',73.11,.63,17.13,13.14,90.5,.318,83.34]
-  ],[2,2,2,2,2,3,2])+
-  table('Full-Duplex-Bench v1.5','Behavior accuracy (%) in four overlapping speech conditions. Overall is the macro average.','Interrupt ↑|Backchannel ↑|Background ↑|Side talk ↑|Overall ↑',[
-    ['Moshi-7B',55,13.27,12,25,26.32],
-    ['Freeze-Omni',85.5,80.61,11,26,50.78],
-    ['BayLing-Duplex',0,100,97,95,73],
-    ['Realtime-Venus-Omni',62,71.43,61,49,60.86],
-    ['Sage-Interaction',68.5,91.84,69,58,71.83],
-    ['Gander',51,97.96,61,63,68.24],['MiniCPM-o 4.5',81.5,97.96,64,34,69.36],
-    ['NemotronLabs VoiceChat-11B',30.50,96.94,67,78,68.11],
-    ['AmphionLive-1.0-9B',88,98.98,16,2,51.25],
-    ['DuoPRA',80,97.96,48,22,61.99],['DuplexOne SFT',70,100,64,82,79],['DuplexOne RL',77,100,70,81,82]
-  ],2),
-  table('Full-Duplex-Bench v3','Spoken tool use across 100 conversations. Pass@1 measures first-attempt success (%).','Tool F1 ↑|Arguments ↑|Reply ↑|Turn ↑|Pass@1 ↑',[
-    ['Sage-Interaction + Qwen3-8B',53.1,30.7,60.7,56,12],
-    ['Gander + Qwen3-8B',53.1,36.8,47.9,96,28],['MiniCPM-o 4.5',25.9,11.3,0,84,0],
-    ['NemotronLabs VoiceChat-11B',68.9,32.3,34,100,23],
-    ['AmphionLive-1.0-9B',71.6,44.8,48,100,35],
-    ['DuoPRA Direct',84.6,65.2,73,89,50],['DuplexOne SFT',96,68.9,74.2,97,56],['DuplexOne RL',94.8,66.8,75.8,95,55]
-  ])+
-  table('Speech BFCL','Supplementary evaluation of the tool-tuned model. The call matches the expected syntax tree on 512/800 relevant requests. The model correctly rejects 117/240 irrelevant requests.','AST pass (%) ↑|Correct rejection (%) ↑',[['DuplexOne · tool-tuned',64,48.75]],2,'reference'),
-  table('VoiceBench','Nine spoken-language subsets. The first three use five-point ratings. The other six are percentages. Overall averages the normalized scores. Bold marks the stronger of the two DuplexOne policies only. MiniCPM-o is shown for reference.','Alpaca ↑|Common ↑|Wild ↑|SD-QA ↑|MMSU ↑|OBQA ↑|BBH ↑|IFEval ↑|AdvBench ↑|Overall ↑',[
-    ['MiniCPM-o 4.5',3.63,3.24,2.87,48.66,62.62,79.78,64.10,46.36,95.77,65.79],
-    ['DuplexOne SFT',3.52,3.38,2.85,44.12,51.37,71.21,54.20,37.65,95.19,60.96],
-    ['DuplexOne RL',3.58,3.40,2.90,43.79,54.00,71.43,52.80,39.64,95.58,61.65]
-  ],2,'policy'),
-  table('OSWorld-G','Screen grounding accuracy (%) with streaming speech and 1280 × 720 screenshots.','Text ↑|Element ↑|Layout ↑|Manipulation ↑|Refusal ↑|Overall ↑',[
-    ['DuplexOne SFT',50.2,30,35.6,28.9,0,31.6],['DuplexOne RL',50.2,29.4,34.8,27.5,0,31]
-  ],1,'reference')+
-  table('ScreenSpot and OSWorld-G','Supplementary grounding accuracy (%) from separate speech and text model exports. Input modality and model weights both differ.','ScreenSpot ↑|ScreenSpot v2 ↑|ScreenSpot Pro ↑|OSWorld-G ↑',[
-    ['DuplexOne · speech',73.82,77.91,18.53,31.56],['DuplexOne · text',75.86,79.48,19.48,29.61]
-  ],2,'reference')
 ]
-const pick=tabs('#tables',['DuplexCUA-Ubuntu','Full-duplex speech','Tool use','VoiceBench','GUI grounding'],i=>$('#scores').innerHTML=results[i])
+
+function renderBenchmark({title,description,takeaway,headers,core,groups,notes}){
+  const cells=(values,tag)=>values.map((value,i)=>
+    '<'+tag+(core.includes(i)?' class="core-metric"':'')+'>'+value+'</'+tag+'>'
+  ).join('')
+  const bodies=groups.map(({name,rows})=>{
+    const label=name?'<tr class="group"><th scope="rowgroup" colspan="'+headers.length+'"><span>'+name+'</span></th></tr>':''
+    return '<tbody>'+label+rows.map(row=>
+      '<tr'+(row[1].startsWith('DuplexOne ')?' class="ours"':'')+'>'+cells(row,'td')+'</tr>'
+    ).join('')+'</tbody>'
+  }).join('')
+  $('#scores').innerHTML='<h3>'+title+'</h3><p>'+description+'</p><p class="takeaway">'+takeaway+'</p>'+
+    '<div class="scroll" tabindex="0" role="region" aria-label="'+title+' results">'+
+    '<table class="'+(groups.length===1?'desktop':'spoken')+'" aria-label="'+title+'"><thead><tr>'+
+    cells(headers,'th')+'</tr></thead>'+bodies+'</table></div>'+
+    notes.map(note=>'<p class="protocol">'+note+'</p>').join('')
+}
+const pick=tabs('#tables',benchmarks.map(b=>b.title),i=>renderBenchmark(benchmarks[i]))
 $('#bench').onclick=()=>pick(0)
