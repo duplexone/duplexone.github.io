@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy</title>
+<meta name="description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, interaction timelines and benchmark results.">
+<link rel="icon" href="assets/mark.svg?v=815"><link rel="preload" href="assets/inter.woff2?v=815" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=815"><script defer src="art.js?v=815"></script><script defer src="app.js?v=815"></script>
+</head>
+<body>
+<header><div class="nav wrap">
+<a class="brand" href="#top"><img src="assets/mark.svg?v=815" alt="">DuplexOne</a>
+<button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav">☰</button>
+<nav id="nav"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
+<button class="repo" data-dialog="code"><i data-icon="code"></i>Code <span>↗</span></button>
+</div></header>
+<main id="top">
+<section class="hero">
+<canvas id="waves" aria-hidden="true"></canvas>
+<h1>Duplex<span>One</span></h1>
+<h2>Real-Time Tool and Computer Use<br>with a Single Full-Duplex Policy</h2>
+<p class="by">DuplexOne Team <span>·</span> CyboPal Lab</p>
+<button class="authors" data-dialog="authors">Authors &amp; affiliations <span>＋</span></button>
+<div class="actions"><button class="primary" data-dialog="paper"><i data-icon="paper"></i>Paper</button><button data-dialog="code"><i data-icon="code"></i>Code</button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Demo Video</a></div>
+</section>
+<div class="wrap">
+<section id="video" aria-label="Demonstration">
+<canvas id="land" aria-hidden="true"></canvas>
+<div class="stamp"><img src="assets/mark.svg?v=815" alt="">DuplexOne</div>
+<div class="badge">Coming soon</div>
+<button id="preview" aria-label="Preview the demo scenarios"><i data-icon="play"></i></button>
+<div class="caption"><div>Demo video</div>Listen, speak and act in real time</div>
+<div class="segments"></div>
+</section>
+<div class="stats">
+<div><strong>9.5B</strong>Single streaming policy</div><div class="key-stat"><strong>56.12%</strong>Desktop SR ↑</div>
+<div class="key-stat"><strong>13.8 s</strong>Median finish time ↓</div>
+<div><strong>96.7%</strong>Full-duplex retention</div>
+</div></div>
+<section class="band" id="overview"><div class="wrap">
+<small>Overview</small><h2>What if the user changes their mind?</h2>
+<p class="lead">A user says “Select A,” then “Wait, make it B.” The agent needs to hear the correction, see what changed on screen and revise its next action while the conversation continues.</p>
+<div class="cards">
+<article><div class="diagram"><b>Listen</b>→<b>Plan</b>→<b>Act</b></div><h3>Turn-based</h3><p>The agent waits for an utterance to end. A new instruction may have to wait for the next turn.</p></article>
+<article><div class="diagram"><b>Voice</b>⇄<b>GUI agent</b></div><h3>Separate agents</h3><p>A cascade passes transcripts to a planner. A foreground agent such as <a href="https://cychen2003.github.io/duopra/">DuoPRA</a> can keep listening, but must relay changes to a separate worker.</p></article>
+<article><div class="diagram"><b>Audio + screen</b>→<b>One policy</b></div><h3>DuplexOne</h3><p>One model continuously processes speech and screen updates. It can speak, call a tool, click or stop on the same decision clock.</p></article>
+</div></div></section>
+<section class="wrap block" id="method"><small>Method</small><h2>One decision every second</h2>
+<div id="methods" class="tabs"></div>
+<figure><p id="explain"></p><a id="full" target="_blank" rel="noopener"><img id="figure" alt=""></a><figcaption>Figures from the DuplexOne technical report. Select a figure to open it at full resolution.</figcaption></figure>
+</section>
+<section class="band" id="cases"><div class="wrap"><small>Interaction explorer</small><h2>Follow a conversation, second by second</h2>
+<p class="lead">Choose a scenario to trace the user’s voice, the spoken reply and the action stream. These are illustrative timelines.</p>
+<div id="choices" class="tabs"></div><div class="panel"><div id="timeline"></div>
+<div class="controls"><button id="toggle">Play</button><input aria-label="Timeline position" type="range" min="0" max="7" value="0"><output>1 / 8 s</output></div>
+<p id="note"></p></div></div></section>
+<section class="wrap block" id="results"><small>Experiments</small><h2>Benchmark results</h2>
+<div id="tables" class="tabs"></div><div id="scores"></div>
+<p class="foot">Desktop and Full-Duplex-Bench tables rank the reproduced systems. <b>Bold</b> marks the best value and <u>underlining</u> the next distinct value. Ties share a rank. ↑ Higher is better. ↓ Lower is better. VoiceBench compares the two DuplexOne policies only. Grounding and Speech BFCL are unranked. On small screens, scroll across each table.</p>
+</section>
+<section class="band" id="citation"><div class="wrap"><small>Citation</small><div class="cite"><h2>BibTeX</h2><button id="copy">Copy BibTeX</button></div>
+<pre id="bib">@techreport{duplexone2026,
+  title = {{DuplexOne}: Real-Time Tool and Computer Use with a Single Full-Duplex Policy},
+  author = {{DuplexOne Team}},
+  institution = {CyboPal Lab},
+  year = {2026}
+}</pre></div></section>
+</main>
+<footer class="wrap"><span>DuplexOne Team · CyboPal Lab</span><a href="#top">Back to top ↑</a></footer>
+<dialog><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<template id="paper"><small>Technical report</small><h3>DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy</h3><p>DuplexOne combines full-duplex speech, live screen perception, tool calls and desktop control in a single streaming model. On 834 bilingual desktop tasks, online reinforcement learning raises success from 47.72% to 56.12%. The agent retains 96.7% of its standard task performance under full-duplex conditions.</p><p>Full PDF forthcoming.</p><a href="#method">Explore the method →</a></template>
+<template id="code"><small>Code preview</small><h3>Running DuplexOne</h3><p>The release includes a local web demo and an evaluation entry point for five benchmark families. The public repository link is pending.</p><pre>python web.py --model "$MODEL" --assets "$ASSETS"
+python eval.py --help</pre><a href="#results">View evaluation results →</a></template>
+<template id="authors"><small>DuplexOne Team</small><h3>Authors &amp; affiliations</h3><p>Yuxiao Cheng¹, Xinxin Song¹, Kaidi Yang², Shiyu Zhang³, Jingduo Pan³˒⁴, Yinan Shi³, Yawei Jueluo³, Zhao Yang³†</p><p>¹ Department of Automation, Tsinghua University<br>² Institute of Computing Technology, Chinese Academy of Sciences<br>³ CyboPal Lab<br>⁴ Institute of Software, Chinese Academy of Sciences</p>† Project leader</template>
+<template id="soon"><small>Demo video · Coming soon</small><h3>Explore the five scenarios</h3><p>The full video is in preparation. Preview the interaction patterns on an interactive timeline.</p><div id="chapters"></div></template>
+</body></html>
