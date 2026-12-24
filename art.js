@@ -1,6 +1,8 @@
 // The header is drawn at the viewport width so every thread stays sharp.
 function waves() {
-  const c = document.querySelector('#waves'), g = c.getContext('2d')
+  const c = document.querySelector('#waves')
+  if (!c) return
+  const g = c.getContext('2d')
   const w = c.clientWidth, h = c.clientHeight, ratio = Math.min(2,devicePixelRatio)
   c.width=w*ratio; c.height=h*ratio; g.scale(ratio,ratio)
   for(let side=0;side<2;side++){
@@ -30,7 +32,9 @@ addEventListener('resize',waves)
 
 // Deterministic layered ridgelines for the silent video poster.
 function poster(){
-  const c=document.querySelector('#land'), g=c.getContext('2d')
+  const c=document.querySelector('#land')
+  if (!c) return
+  const g=c.getContext('2d')
   const w=c.width=1920,h=c.height=1080
   let seed=567
   const rand=()=> (seed=seed*16807%2147483647)/2147483647

@@ -48,7 +48,7 @@ tabs('#methods',figures.map(f=>f[0]),i=>{
   const [title,file,description]=figures[i]
   $('#explain').textContent=description
   $('#figure').alt=title+'. '+description
-  $('#full').href=$('#figure').src='assets/'+file+'.png?v=815'
+  $('#full').href=$('#figure').src='assets/'+file+'.png?v=816'
 })
 const cases=[
   ['Pause','Find|the file…|||from|Tuesday.||','||||||I’ll|look.','Listen|Listen|Hold|Hold|Listen|Listen|Search|Wait','A pause leaves the request unfinished. The agent waits for the date before searching.'],
@@ -75,7 +75,7 @@ function draw(){
   $('#timeline').innerHTML=html;slider.value=tick;$('output').value=(tick+1)+' / 8 s'
 }
 function stop(){clearInterval(timer);timer=null;$('#toggle').textContent='Play'}
-const choose=tabs('#choices',cases.map(c=>c[0]),i=>{
+tabs('#choices',cases.map(c=>c[0]),i=>{
   stop();tick=0;scene=cases[i];$('#note').textContent=scene[4];draw()
 })
 addEventListener('resize',draw)
@@ -86,21 +86,61 @@ $('#toggle').onclick=()=>{
   $('#toggle').textContent='Pause'
   timer=setInterval(()=>{tick++;draw();if(tick===7)stop()},1000)
 }
-$('#preview').onclick=()=>{
-  show('soon')
-  cases.forEach(([name],i)=>{
-    const b=document.createElement('button');b.textContent=name
-    b.onclick=()=>{choose(i);location.hash='cases';$('#cases').scrollIntoView()}
-    $('#chapters').append(b)
-  })
+// Keep the initial HTML video playable while the manifest loads.
+async function setupDemos(){
+  const player=$('#video video'), controls=$('#demos'), cues=$('#utterances')
+  const response=await fetch('video.json?v=816')
+  if(!response.ok)throw new Error('Demo manifest HTTP '+response.status)
+  const demos=await response.json()
+  let active
+  function highlight(){
+    const time=player.currentTime
+    active.utterances.forEach(({time:start},i,list)=>{
+      const current=time>=start && (!list[i+1] || time<list[i+1].time)
+      cues.children[i].setAttribute('aria-current',current?'time':'false')
+    })
+  }
+  function select(demo){
+    if(active===demo)return
+    active=demo
+    for(const button of controls.children){
+      button.setAttribute('aria-pressed',button.dataset.demo===demo.id)
+    }
+    if(player.getAttribute('src')!==demo.src){
+      player.pause()
+      player.poster=demo.poster
+      player.src=demo.src
+      player.load()
+    }
+    $('#demo-title').textContent=demo.title+' · '+Math.round(demo.duration)+' s'
+    $('#demo-description').textContent=demo.description
+    cues.replaceChildren(...demo.utterances.map(({time,text})=>{
+      const button=document.createElement('button'), stamp=document.createElement('b')
+      const seconds=Math.round(time)
+      stamp.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+      button.append(stamp,'“'+text+'”')
+      button.onclick=()=>{
+        player.currentTime=time
+        player.play().catch(()=>{}) // Native controls remain available if playback is blocked.
+      }
+      return button
+    }))
+    highlight()
+  }
+  controls.replaceChildren(...demos.map(demo=>{
+    const button=document.createElement('button')
+    button.dataset.demo=demo.id
+    button.textContent=demo.tab
+    button.onclick=()=>select(demo)
+    return button
+  }))
+  select(demos[0])
+  player.addEventListener('timeupdate',highlight)
+  player.addEventListener('seeked',highlight)
 }
-// Static hosting: set src in video.json to assets/videos/demo.mp4 when the video is ready.
-fetch('video.json?v=815').then(r=>r.json()).then(({src})=>{
-  if(!src)return
-  const player=document.createElement('video')
-  player.controls=true;player.playsInline=true;player.preload='metadata'
-  player.onloadedmetadata=()=>$('#video').replaceChildren(player)
-  player.src=src
+setupDemos().catch(error=>{
+  $('#demos').hidden=true
+  console.warn('Only the first demo is available.',error)
 })
 
 // Rank distinct finite values in the paper's comparison block, before formatting.

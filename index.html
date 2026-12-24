@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy</title>
 <meta name="description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, interaction timelines and benchmark results.">
-<link rel="icon" href="assets/mark.svg?v=815"><link rel="preload" href="assets/inter.woff2?v=815" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=815"><script defer src="art.js?v=815"></script><script defer src="app.js?v=815"></script>
+<link rel="icon" href="assets/mark.svg?v=816"><link rel="preload" href="assets/inter.woff2?v=816" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=816"><script defer src="art.js?v=816"></script><script defer src="app.js?v=816"></script>
 </head>
 <body>
 <header><div class="nav wrap">
-<a class="brand" href="#top"><img src="assets/mark.svg?v=815" alt="">DuplexOne</a>
+<a class="brand" href="#top"><img src="assets/mark.svg?v=816" alt="">DuplexOne</a>
 <button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav">☰</button>
 <nav id="nav"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
 <button class="repo" data-dialog="code"><i data-icon="code"></i>Code <span>↗</span></button>
@@ -21,16 +21,24 @@
 <h2>Real-Time Tool and Computer Use<br>with a Single Full-Duplex Policy</h2>
 <p class="by">DuplexOne Team <span>·</span> CyboPal Lab</p>
 <button class="authors" data-dialog="authors">Authors &amp; affiliations <span>＋</span></button>
-<div class="actions"><button class="primary" data-dialog="paper"><i data-icon="paper"></i>Paper</button><button data-dialog="code"><i data-icon="code"></i>Code</button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Demo Video</a></div>
+<div class="actions"><button class="primary" data-dialog="paper"><i data-icon="paper"></i>Paper</button><button data-dialog="code"><i data-icon="code"></i>Code</button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Demo Videos</a></div>
 </section>
 <div class="wrap">
-<section id="video" aria-label="Demonstration">
-<canvas id="land" aria-hidden="true"></canvas>
-<div class="stamp"><img src="assets/mark.svg?v=815" alt="">DuplexOne</div>
-<div class="badge">Coming soon</div>
-<button id="preview" aria-label="Preview the demo scenarios"><i data-icon="play"></i></button>
-<div class="caption"><div>Demo video</div>Listen, speak and act in real time</div>
-<div class="segments"></div>
+<section aria-label="Desktop demonstrations">
+<div id="demos" class="tabs" role="group" aria-label="Choose a demo">
+<button aria-pressed="true" disabled>Mid-task revision</button>
+<button aria-pressed="false" disabled>Streaming follow-ups</button>
+<button aria-pressed="false" disabled>Live refinement</button>
+</div>
+<div id="video">
+<video controls playsinline preload="metadata" aria-labelledby="demo-title"
+  src="assets/videos/demo1_search_revision.mp4" poster="assets/videos/demo1_poster.jpg"></video>
+</div>
+<div class="demo-info" aria-live="polite">
+<h3 id="demo-title">In-flight search revision in Chrome</h3>
+<p id="demo-description"></p>
+</div>
+<div id="utterances" role="group" aria-label="Jump to a spoken instruction"></div>
 </section>
 <div class="stats">
 <div><strong>9.5B</strong>Single streaming policy</div><div class="key-stat"><strong>56.12%</strong>Desktop SR ↑</div>
@@ -72,5 +80,4 @@
 <template id="code"><small>Code preview</small><h3>Running DuplexOne</h3><p>The release includes a local web demo and an evaluation entry point for five benchmark families. The public repository link is pending.</p><pre>python web.py --model "$MODEL" --assets "$ASSETS"
 python eval.py --help</pre><a href="#results">View evaluation results →</a></template>
 <template id="authors"><small>DuplexOne Team</small><h3>Authors &amp; affiliations</h3><p>Yuxiao Cheng¹, Xinxin Song¹, Kaidi Yang², Shiyu Zhang³, Jingduo Pan³˒⁴, Yinan Shi³, Yawei Jueluo³, Zhao Yang³†</p><p>¹ Department of Automation, Tsinghua University<br>² Institute of Computing Technology, Chinese Academy of Sciences<br>³ CyboPal Lab<br>⁴ Institute of Software, Chinese Academy of Sciences</p>† Project leader</template>
-<template id="soon"><small>Demo video · Coming soon</small><h3>Explore the five scenarios</h3><p>The full video is in preparation. Preview the interaction patterns on an interactive timeline.</p><div id="chapters"></div></template>
 </body></html>

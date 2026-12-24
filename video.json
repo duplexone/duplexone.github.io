@@ -1,1 +1,42 @@
-{"src": ""}
+[
+  {
+    "id": "search-revision",
+    "tab": "Mid-task revision",
+    "title": "In-flight search revision in Chrome",
+    "duration": 18.234,
+    "src": "assets/videos/demo1_search_revision.mp4",
+    "poster": "assets/videos/demo1_poster.jpg",
+    "description": "Mid-way through opening the browser, the user changes the search target from cats to dogs. DuplexOne revises the query in flight without waiting for a new turn.",
+    "utterances": [
+      {"time": 0.26, "text": "Open the browser and search for cute cats."},
+      {"time": 7.80, "text": "Actually, let’s look at dogs instead."}
+    ]
+  },
+  {
+    "id": "shopping-list",
+    "tab": "Streaming follow-ups",
+    "title": "Continuous shopping list edit and desktop save",
+    "duration": 23.70,
+    "src": "assets/videos/demo2_shopping_list.mp4",
+    "poster": "assets/videos/demo2_poster.jpg",
+    "description": "While typing a shopping list, the user appends an item mid-execution and chains a desktop save instruction on one continuous stream.",
+    "utterances": [
+      {"time": 0.24, "text": "Open a text editor and write down milk and bread."},
+      {"time": 6.88, "text": "Oh, and some apples."},
+      {"time": 13.96, "text": "Okay, then save it in the desktop."}
+    ]
+  },
+  {
+    "id": "wallpaper-refinement",
+    "tab": "Live refinement",
+    "title": "Live wallpaper specification in Settings",
+    "duration": 19.60,
+    "src": "assets/videos/demo3_wallpaper_refinement.mp4",
+    "poster": "assets/videos/demo3_poster.jpg",
+    "description": "As Ubuntu Settings opens to Appearance, the user specifies the target wallpaper mid-task and DuplexOne selects the sunflower background directly.",
+    "utterances": [
+      {"time": 0.25, "text": "Open Settings and change a wallpaper for me."},
+      {"time": 12.59, "text": "I want the one with sunflowers."}
+    ]
+  }
+]
