@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(assets/inter.woff2?v=818);font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter.woff2?v=819);font-weight:100 900;font-display:swap}
 :root{--blue:#225fed;--ink:#101929;--gray:#526078;--line:#dfe5ef;--pale:#f5f8fc}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
@@ -75,7 +75,7 @@ th,td{padding:12px 13px;border-bottom:1px solid #e9eef4}
 th{font-size:12px;font-weight:570;background:var(--pale);color:#455571}
 tr:last-child td{border:0}
 tr>*:nth-child(-n+2){text-align:left}
-tr>*:nth-child(2){position:sticky;left:0;white-space:normal;min-width:205px;max-width:245px;overflow-wrap:anywhere;border-right:1px solid var(--line)}
+tr>*:nth-child(2){position:sticky;left:0;white-space:normal;min-width:205px;max-width:255px;overflow-wrap:break-word;border-right:1px solid var(--line)}
 td:nth-child(2){background:white;font-weight:530}
 #scores .group th{min-width:0;padding:10px 13px;color:#174db2;background:#eaf1ff;font-weight:650;white-space:nowrap;max-width:none}
 .group span{position:sticky;left:12px}
@@ -125,15 +125,13 @@ nav.open{display:flex;flex-direction:column}
 .stats{font-size:12px}.stats strong{font-size:27px}
 .band,.block{padding:55px 0}.lead,figure p{font-size:16px}
 .tabs button{font-size:12px;padding:8px 12px}.tabs{margin:21px 0}
-table{font-size:12px}td,th{padding:11px 9px}tr>*:first-child{white-space:normal;min-width:120px;max-width:130px}
+table{font-size:12px}td,th{padding:11px 9px}
 pre{font-size:12px;padding:14px}
 }
 
 #scores td strong{font-weight:800}
 #scores td u{text-decoration-thickness:1.5px;text-underline-offset:3px}
-#scores tr>*:first-child{max-width:200px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:700px){
-  #scores tr>*:first-child{max-width:122px}
   .actions a#bench{font-size:12px;gap:4px}
 }
 
