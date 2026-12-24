@@ -2,41 +2,180 @@
   {
     "id": "search-revision",
     "tab": "Mid-task revision",
-    "title": "In-flight search revision in Chrome",
+    "title": "In-flight search revision in Firefox",
     "duration": 18.234,
     "src": "assets/videos/demo1_search_revision.mp4",
     "poster": "assets/videos/demo1_poster.jpg",
-    "description": "Mid-way through opening the browser, the user changes the search target from cats to dogs. DuplexOne revises the query in flight without waiting for a new turn.",
+    "description": "The user asks for cute cats, then changes the request while Firefox opens. DuplexOne searches for cute dogs.",
     "utterances": [
-      {"time": 0.26, "text": "Open the browser and search for cute cats."},
-      {"time": 7.80, "text": "Actually, let’s look at dogs instead."}
+      {
+        "time": 0.26,
+        "text": "Open the browser and search for cute cats."
+      },
+      {
+        "time": 7.8,
+        "text": "Actually, let’s look at dogs instead."
+      }
+    ],
+    "trace": [
+      {
+        "seek": 0.26,
+        "end": 3.2,
+        "screen": "Ubuntu desktop idle",
+        "action": "Hold → Click",
+        "detail": "Listens to the request, then clicks Firefox on the dock."
+      },
+      {
+        "seek": 4,
+        "end": 7.2,
+        "screen": "Browser window launching",
+        "action": "Hold",
+        "detail": "Waits for the Firefox start page to load."
+      },
+      {
+        "seek": 7.8,
+        "end": 10.4,
+        "screen": "Start page open, query not yet submitted",
+        "action": "Hold",
+        "detail": "Updates the search target before typing “cute cats”."
+      },
+      {
+        "seek": 11,
+        "end": 15.5,
+        "screen": "Address bar focused",
+        "action": "Click → Type → Enter",
+        "detail": "Clicks the address bar, types “cute dogs” and presses Enter."
+      },
+      {
+        "seek": 16.2,
+        "end": 18.2,
+        "screen": "“cute dogs” results displayed",
+        "action": "Finish",
+        "detail": "Checks the search results and ends the task."
+      }
     ]
   },
   {
     "id": "shopping-list",
     "tab": "Streaming follow-ups",
     "title": "Continuous shopping list edit and desktop save",
-    "duration": 23.70,
+    "duration": 23.7,
     "src": "assets/videos/demo2_shopping_list.mp4",
     "poster": "assets/videos/demo2_poster.jpg",
-    "description": "While typing a shopping list, the user appends an item mid-execution and chains a desktop save instruction on one continuous stream.",
+    "description": "The user adds apples to a shopping list, then asks DuplexOne to save the file to the desktop.",
     "utterances": [
-      {"time": 0.24, "text": "Open a text editor and write down milk and bread."},
-      {"time": 6.88, "text": "Oh, and some apples."},
-      {"time": 13.96, "text": "Okay, then save it in the desktop."}
+      {
+        "time": 0.24,
+        "text": "Open a text editor and write down milk and bread."
+      },
+      {
+        "time": 6.88,
+        "text": "Oh, and some apples."
+      },
+      {
+        "time": 13.96,
+        "text": "Okay, then save it in the desktop."
+      }
+    ],
+    "trace": [
+      {
+        "seek": 0.24,
+        "end": 4.1,
+        "screen": "Ubuntu desktop idle",
+        "action": "Hold → Click",
+        "detail": "Listens to the request and opens Text Editor from the dock."
+      },
+      {
+        "seek": 5.5,
+        "end": 6.8,
+        "screen": "Untitled document open",
+        "action": "Type",
+        "detail": "Types “milk and bread” on the first line."
+      },
+      {
+        "seek": 6.88,
+        "end": 8.4,
+        "screen": "First line visible in editor",
+        "action": "Hold",
+        "detail": "Keeps the document open as the user adds another item."
+      },
+      {
+        "seek": 9,
+        "end": 13.8,
+        "screen": "Two-line shopping list in editor",
+        "action": "Type → Hold",
+        "detail": "Adds “and some apples” on a new line and leaves the file open."
+      },
+      {
+        "seek": 13.96,
+        "end": 17.1,
+        "screen": "Completed list ready to save",
+        "action": "Hold",
+        "detail": "Listens to the user’s instructions on where to save the file."
+      },
+      {
+        "seek": 18,
+        "end": 23.7,
+        "screen": "Save dialog → Desktop folder → saved",
+        "action": "Click × 3 → Finish",
+        "detail": "Clicks Save, selects Desktop and confirms the save."
+      }
     ]
   },
   {
     "id": "wallpaper-refinement",
     "tab": "Live refinement",
     "title": "Live wallpaper specification in Settings",
-    "duration": 19.60,
+    "duration": 19.6,
     "src": "assets/videos/demo3_wallpaper_refinement.mp4",
     "poster": "assets/videos/demo3_poster.jpg",
-    "description": "As Ubuntu Settings opens to Appearance, the user specifies the target wallpaper mid-task and DuplexOne selects the sunflower background directly.",
+    "description": "DuplexOne opens Background in Ubuntu Settings. The user asks for sunflowers, and DuplexOne selects the matching wallpaper.",
     "utterances": [
-      {"time": 0.25, "text": "Open Settings and change a wallpaper for me."},
-      {"time": 12.59, "text": "I want the one with sunflowers."}
+      {
+        "time": 0.25,
+        "text": "Open Settings and change a wallpaper for me."
+      },
+      {
+        "time": 12.59,
+        "text": "I want the one with sunflowers."
+      }
+    ],
+    "trace": [
+      {
+        "seek": 0.25,
+        "end": 3.8,
+        "screen": "Ubuntu desktop idle",
+        "action": "Hold → Click",
+        "detail": "Opens Settings before the user specifies a wallpaper."
+      },
+      {
+        "seek": 6,
+        "end": 9.5,
+        "screen": "Settings opens on Wi-Fi → Background",
+        "action": "Click",
+        "detail": "Selects Background in the sidebar to show the wallpaper grid."
+      },
+      {
+        "seek": 9.6,
+        "end": 12.5,
+        "screen": "Wallpaper thumbnail grid visible",
+        "action": "Hold",
+        "detail": "Leaves the grid open while waiting for the user’s choice."
+      },
+      {
+        "seek": 12.59,
+        "end": 15.5,
+        "screen": "Wallpaper thumbnail grid visible",
+        "action": "Hold",
+        "detail": "Matches “sunflowers” to a thumbnail in the grid."
+      },
+      {
+        "seek": 16,
+        "end": 19.6,
+        "screen": "Sunflower preview and desktop updated",
+        "action": "Click → Finish",
+        "detail": "Clicks the sunflower tile and checks that the desktop background changes."
+      }
     ]
   }
 ]

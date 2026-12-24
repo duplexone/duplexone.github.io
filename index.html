@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy</title>
 <meta name="description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, interaction timelines and benchmark results.">
-<link rel="icon" href="assets/mark.svg?v=816"><link rel="preload" href="assets/inter.woff2?v=816" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=816"><script defer src="art.js?v=816"></script><script defer src="app.js?v=816"></script>
+<link rel="icon" href="assets/mark.svg?v=817"><link rel="preload" href="assets/inter.woff2?v=817" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=817"><script defer src="art.js?v=817"></script><script defer src="app.js?v=817"></script>
 </head>
 <body>
 <header><div class="nav wrap">
-<a class="brand" href="#top"><img src="assets/mark.svg?v=816" alt="">DuplexOne</a>
+<a class="brand" href="#top"><img src="assets/mark.svg?v=817" alt="">DuplexOne</a>
 <button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav">☰</button>
-<nav id="nav"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
+<nav id="nav"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#cases">Traces</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
 <button class="repo" data-dialog="code"><i data-icon="code"></i>Code <span>↗</span></button>
 </div></header>
 <main id="top">
@@ -35,7 +35,7 @@
   src="assets/videos/demo1_search_revision.mp4" poster="assets/videos/demo1_poster.jpg"></video>
 </div>
 <div class="demo-info" aria-live="polite">
-<h3 id="demo-title">In-flight search revision in Chrome</h3>
+<h3 id="demo-title">In-flight search revision in Firefox</h3>
 <p id="demo-description"></p>
 </div>
 <div id="utterances" role="group" aria-label="Jump to a spoken instruction"></div>
@@ -57,11 +57,25 @@
 <div id="methods" class="tabs"></div>
 <figure><p id="explain"></p><a id="full" target="_blank" rel="noopener"><img id="figure" alt=""></a><figcaption>Figures from the DuplexOne technical report. Select a figure to open it at full resolution.</figcaption></figure>
 </section>
-<section class="band" id="cases"><div class="wrap"><small>Interaction explorer</small><h2>Follow a conversation, second by second</h2>
-<p class="lead">Choose a scenario to trace the user’s voice, the spoken reply and the action stream. These are illustrative timelines.</p>
-<div id="choices" class="tabs"></div><div class="panel"><div id="timeline"></div>
-<div class="controls"><button id="toggle">Play</button><input aria-label="Timeline position" type="range" min="0" max="7" value="0"><output>1 / 8 s</output></div>
-<p id="note"></p></div></div></section>
+<section class="band" id="cases"><div class="wrap">
+<small>Execution traces</small><h2>Timeline breakdown of the three demos</h2>
+<p class="lead">Each trace below follows one of the live Ubuntu recordings above, showing how incoming speech, screen state and policy actions align over time. Select any timestamp to jump the video player to that moment.</p>
+<div id="choices" class="tabs" role="group" aria-label="Choose an execution trace"></div>
+<div class="panel" hidden>
+<div class="trace-head" aria-hidden="true"><span>Time</span><span>User speech</span><span>Screen state</span><span>Policy action</span></div>
+<ol id="timeline"></ol>
+</div>
+<p id="trace-status">Loading execution traces…</p>
+<template id="trace-step">
+<li>
+<button class="seek"></button>
+<div class="speech"><span class="field">User speech</span><span></span></div>
+<div class="screen"><span class="field">Screen state</span><span></span></div>
+<div class="policy"><span class="field">Policy action</span><strong></strong></div>
+<p></p>
+</li>
+</template>
+</div></section>
 <section class="wrap block" id="results"><small>Experiments</small><h2>Benchmark results</h2>
 <div id="tables" class="tabs"></div><div id="scores"></div>
 <p class="foot">Desktop and Full-Duplex-Bench tables rank the reproduced systems. <b>Bold</b> marks the best value and <u>underlining</u> the next distinct value. Ties share a rank. ↑ Higher is better. ↓ Lower is better. VoiceBench compares the two DuplexOne policies only. Grounding and Speech BFCL are unranked. On small screens, scroll across each table.</p>

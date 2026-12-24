@@ -48,53 +48,50 @@ tabs('#methods',figures.map(f=>f[0]),i=>{
   const [title,file,description]=figures[i]
   $('#explain').textContent=description
   $('#figure').alt=title+'. '+description
-  $('#full').href=$('#figure').src='assets/'+file+'.png?v=816'
+  $('#full').href=$('#figure').src='assets/'+file+'.png?v=817'
 })
-const cases=[
-  ['Pause','Find|the file…|||from|Tuesday.||','||||||I’ll|look.','Listen|Listen|Hold|Hold|Listen|Listen|Search|Wait','A pause leaves the request unfinished. The agent waits for the date before searching.'],
-  ['Interruption','Read it.|||Wait!|Just|the title.||','|A|long…||||The|Odyssey.','Listen|Speak|Speak|Yield|Listen|Listen|Speak|Speak','The agent yields when the user interrupts, then answers the shorter request.'],
-  ['Tool call','Look up|Bob’s|email.|||||','|||Let me|check.||Found|it.','Listen|Listen|Listen|Lookup|Wait|Result|Speak|Speak','The contact lookup runs while the agent acknowledges the request. The result arrives before the reply.'],
-  ['Stop','Draft|a reply.|||Stop!|||','||Sure.|||I’ve|stopped.|','Listen|Listen|Focus|Type|Halt|Hold|Hold|Hold','Typing stops. Material entered before the interruption remains in the draft.'],
-  ['Correction','Select|option…||A.||Make it B.||','||||||Now|B.','Listen|Listen|Hold|Click A|Wait|Observe|Click B|Verify','A new screen observation shows the previous selection. The agent changes A to B.']
-]
-let tick=0,timer,scene
-const slider=$('input')
-function draw(){
-  const mobile=matchMedia('(max-width:700px)').matches
-  const lines=scene.slice(1,4).map(v=>v.split('|'))
-  const names=['User','Reply','Action'], classes=['voice','speech','action']
-  let html=''
-  const cell=(i,j)=>'<div class="'+(lines[j][i]?classes[j]:'')+(i===tick?' now':'')+'">'+(lines[j][i]||'·')+'</div>'
-  if(mobile){
-    html='<div></div><span>Time</span>'+names.map(n=>'<span>'+n+'</span>').join('')
-    for(let i=0;i<8;i++)html+='<span>'+(i+1)+' s</span>'+names.map((_,j)=>cell(i,j)).join('')
-  }else{
-    html='<span></span>'+Array.from({length:8},(_,i)=>'<span>'+(i+1)+' s</span>').join('')
-    names.forEach((n,j)=>{html+='<strong>'+n+'</strong>'+Array.from({length:8},(_,i)=>cell(i,j)).join('')})
-  }
-  $('#timeline').innerHTML=html;slider.value=tick;$('output').value=(tick+1)+' / 8 s'
-}
-function stop(){clearInterval(timer);timer=null;$('#toggle').textContent='Play'}
-tabs('#choices',cases.map(c=>c[0]),i=>{
-  stop();tick=0;scene=cases[i];$('#note').textContent=scene[4];draw()
-})
-addEventListener('resize',draw)
-slider.oninput=()=>{stop();tick=+slider.value;draw()}
-$('#toggle').onclick=()=>{
-  if(timer)return stop()
-  if(tick===7){tick=0;draw()}
-  $('#toggle').textContent='Pause'
-  timer=setInterval(()=>{tick++;draw();if(tick===7)stop()},1000)
-}
 // Keep the initial HTML video playable while the manifest loads.
 async function setupDemos(){
   const player=$('#video video'), controls=$('#demos'), cues=$('#utterances')
-  const response=await fetch('video.json?v=816')
+  const response=await fetch('video.json?v=817')
   if(!response.ok)throw new Error('Demo manifest HTTP '+response.status)
   const demos=await response.json()
+  const timeline=$('#timeline'), groups=[controls,$('#choices')]
   let active
+  function playAt(time){
+    player.currentTime=time
+    player.play().catch(()=>{}) // Native controls remain available if playback is blocked.
+  }
+  function renderTrace(demo){
+    const steps=demo.trace || []
+    $('#cases .panel').hidden=!steps.length
+    $('#trace-status').hidden=!!steps.length
+    $('#trace-status').textContent='Execution trace unavailable. The recording is available above.'
+    timeline.replaceChildren(...steps.map(({seek,end,screen,action,detail})=>{
+      const row=$('#trace-step').content.firstElementChild.cloneNode(true)
+      const jump=row.querySelector('.seek')
+      jump.textContent=seek.toFixed(1)+'–'+end.toFixed(1)+' s'
+      jump.setAttribute('aria-label','Play '+demo.tab+' at '+seek+' seconds')
+      jump.onclick=()=>{
+        select(demo)
+        playAt(seek)
+        player.focus({preventScroll:true})
+        controls.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+      }
+      // Spoken stages start at the exact cue time, before rounding for display.
+      const cue=demo.utterances.find(u=>u.time===seek)
+      row.querySelector('.speech span:last-child').textContent=cue?'“'+cue.text+'”':'—'
+      row.querySelector('.screen span:last-child').textContent=screen
+      row.querySelector('strong').textContent=action
+      row.querySelector('p').textContent=detail
+      return row
+    }))
+  }
   function highlight(){
     const time=player.currentTime
+    active.trace?.forEach(({seek,end},i)=>{
+      timeline.children[i].classList.toggle('current',time>=seek && time<end)
+    })
     active.utterances.forEach(({time:start},i,list)=>{
       const current=time>=start && (!list[i+1] || time<list[i+1].time)
       cues.children[i].setAttribute('aria-current',current?'time':'false')
@@ -103,7 +100,7 @@ async function setupDemos(){
   function select(demo){
     if(active===demo)return
     active=demo
-    for(const button of controls.children){
+    for(const group of groups)for(const button of group.children){
       button.setAttribute('aria-pressed',button.dataset.demo===demo.id)
     }
     if(player.getAttribute('src')!==demo.src){
@@ -112,6 +109,7 @@ async function setupDemos(){
       player.src=demo.src
       player.load()
     }
+    renderTrace(demo)
     $('#demo-title').textContent=demo.title+' · '+Math.round(demo.duration)+' s'
     $('#demo-description').textContent=demo.description
     cues.replaceChildren(...demo.utterances.map(({time,text})=>{
@@ -119,15 +117,12 @@ async function setupDemos(){
       const seconds=Math.round(time)
       stamp.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
       button.append(stamp,'“'+text+'”')
-      button.onclick=()=>{
-        player.currentTime=time
-        player.play().catch(()=>{}) // Native controls remain available if playback is blocked.
-      }
+      button.onclick=()=>playAt(time)
       return button
     }))
     highlight()
   }
-  controls.replaceChildren(...demos.map(demo=>{
+  for(const group of groups)group.replaceChildren(...demos.map(demo=>{
     const button=document.createElement('button')
     button.dataset.demo=demo.id
     button.textContent=demo.tab
@@ -140,6 +135,9 @@ async function setupDemos(){
 }
 setupDemos().catch(error=>{
   $('#demos').hidden=true
+  $('#cases .panel').hidden=true
+  $('#trace-status').hidden=false
+  $('#trace-status').textContent='Execution traces could not load. The first recording is available above.'
   console.warn('Only the first demo is available.',error)
 })
 
