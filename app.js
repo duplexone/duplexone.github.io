@@ -48,12 +48,12 @@ tabs('#methods',figures.map(f=>f[0]),i=>{
   const [title,file,description]=figures[i]
   $('#explain').textContent=description
   $('#figure').alt=title+'. '+description
-  $('#full').href=$('#figure').src='assets/'+file+'.png?v=824'
+  $('#full').href=$('#figure').src='assets/'+file+'.png?v=825'
 })
 // Keep the initial HTML video playable while the manifest loads.
 async function setupDemos(){
   const player=$('#video video'), controls=$('#demos'), cues=$('#utterances')
-  const response=await fetch('video.json?v=824')
+  const response=await fetch('video.json?v=825')
   if(!response.ok)throw new Error('Demo manifest HTTP '+response.status)
   const demos=await response.json()
   if(!demos.length)return
@@ -121,7 +121,7 @@ setupDemos().catch(error=>{
 const benchmarks=[
   {
     title:'DuplexCUA-Ubuntu',
-    description:'Complementing the sister benchmark <a href="https://arxiv.org/abs/2612.32416" target="_blank" rel="noopener">DuplexCUA-Bench ↗</a> (Web and macOS over accessibility trees), DuplexCUA-Ubuntu evaluates screenshot-only, pixel-level desktop collaboration across 834 bilingual live-Ubuntu episodes (833 valid for Duopra + GUI-Owl-1.5-8B-Instruct).',
+    description:'Complementing the sister benchmark <a href="https://arxiv.org/abs/2612.32416" target="_blank" rel="noopener">DuplexCUA-Bench ↗</a> (Web and macOS over accessibility trees), DuplexCUA-Ubuntu evaluates screenshot-only, pixel-level desktop collaboration across 834 bilingual live-Ubuntu episodes.',
     takeaway:'DuplexOne RL (9.5B) ranks first in <span>overall success (56.1% Overall SR ↑)</span> and <span>full-duplex success (55.7% FD SR ↑, 96.7% retention)</span>, while completing tasks in <span>13.8 s (median Completion ↓)</span>—2.3–3.9× faster than 11.6B–19.0B cascade and FG–BG baselines.',
     headers:['Paradigm','System','Params','Standard ↑','Disfluent Opening ↑','Mid-Exec. Interrupt. ↑','Interf. ↑','FD SR ↑','Ret. ↑','Overall (SR, %) ↑','Start (P50 / P90, s) ↓','Completion (P50 / P90, s) ↓'],
     core:[9,11],
@@ -130,7 +130,7 @@ const benchmarks=[
       ["Cascade", "Qwen3-ASR/TTS + GUI-Owl-1.5-8B-Instruct", "12.0B", "60.0", "37.7", "22.8", "63.0", "36.4", "60.7", "41.2", "2.9 / 7.0", "32.8 / 71.7"],
       ["Cascade", "Qwen3-ASR/TTS + ScaleCUA-qwen3.5-osworld", "12.7B", "<strong>67.1</strong>", "<strong>54.5</strong>", "41.4", "<strong>70.4</strong>", "<u>52.1</u>", "77.7", "<u>55.2</u>", "4.6 / 8.8", "39.9 / 120.2"],
       ["FG–BG", "Duopra + OpenCUA-7B", "17.8B", "62.9", "38.5", "18.6", "47.4", "31.8", "50.5", "38.1", "13.3 / 15.8", "53.3 / 92.4"],
-      ["FG–BG", "Duopra + GUI-Owl-1.5-8B-Instruct<sup>*</sup>", "18.3B", "53.5", "35.7", "18.0", "40.0", "29.0", "54.1", "34.0", "11.1 / 14.6", "35.9 / 75.4"],
+      ["FG–BG", "Duopra + GUI-Owl-1.5-8B-Instruct", "18.3B", "53.5", "35.7", "18.0", "40.0", "29.0", "54.1", "34.0", "11.1 / 14.6", "35.9 / 75.4"],
       ["FG–BG", "Duopra + ScaleCUA-qwen3.5-osworld", "19.0B", "<u>64.7</u>", "38.1", "29.1", "45.2", "35.7", "55.2", "41.6", "13.0 / 17.3", "45.4 / 127.4"],
       ["FG–BG", "Gander + OpenCUA-7B", "17.8B", "55.9", "32.4", "19.3", "59.3", "32.2", "57.7", "37.1", "7.2 / 8.7", "46.2 / 73.4"],
       ["FG–BG", "Gander + GUI-Owl-1.5-8B-Instruct", "18.3B", "51.8", "33.6", "18.6", "55.6", "31.6", "61.1", "35.7", "5.1 / 7.7", "31.4 / 64.1"],
@@ -140,8 +140,7 @@ const benchmarks=[
     ]}],
     notes:[
       'Success rate (SR, %) requires both a verified final OS state and compliance with the interaction rules. FD SR covers 664 full-duplex tasks. Ret. is FD SR divided by Standard, expressed as a percentage using unrounded rates.',
-      'Start and Completion show P50 / P90 seconds from the end of the last agent-directed prompt for successful episodes excluding the “stop” condition. Params counts the full speech and GUI stack. FG and BG denote the speech frontend and GUI backend.',
-      '<sup>*</sup> Duopra + GUI-Owl-1.5-8B-Instruct had 833 valid episodes.'
+      'Start and Completion show P50 / P90 seconds from the end of the last agent-directed prompt for successful episodes excluding the “stop” condition. Params counts the full speech and GUI stack. FG and BG denote the speech frontend and GUI backend.'
     ]
   },
   {
