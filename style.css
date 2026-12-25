@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(assets/inter.woff2?v=822);font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter.woff2?v=823);font-weight:100 900;font-display:swap}
 :root{--blue:#225fed;--ink:#101929;--gray:#526078;--line:#dfe5ef;--pale:#f5f8fc}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
@@ -21,7 +21,6 @@ nav a{color:#465167}
 .repo,.actions>*,#copy{font-weight:550;border:1px solid var(--line);border-radius:40px;font-size:14px;padding:10px 19px;gap:8px;line-height:1.5;color:var(--ink);background:white;box-shadow:0 2px 4px #14204008}
 .repo{font-size:13px;padding:7px 15px}
 .soon-pill{font-size:10px;line-height:1.6;font-weight:620;letter-spacing:.02em;padding:1px 7px;border-radius:20px;background:#eaf1ff;color:#174db2}
-.primary .soon-pill{background:#ffffff26;color:white}
 .actions .primary{background:var(--ink);color:white;border-color:var(--ink)}
 .actions>*:hover,.repo:hover,#copy:hover{box-shadow:0 3px 12px #1625501c;border-color:#96b6ff;color:var(--blue)}
 .actions .primary:hover{color:white;background:var(--blue)}
@@ -97,7 +96,7 @@ tr:last-child td{border:0}
 @media(max-width:540px){
   #tables button:first-child{flex-basis:100%}
   #tables button{flex-basis:40%}
-  .actions button{gap:5px}
+  .actions>*{gap:5px}
   .repo .soon-pill{padding-inline:5px}
 }
 tr th:first-child{background:var(--pale)}
