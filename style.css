@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(assets/inter.woff2?v=820);font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter.woff2?v=821);font-weight:100 900;font-display:swap}
 :root{--blue:#225fed;--ink:#101929;--gray:#526078;--line:#dfe5ef;--pale:#f5f8fc}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
@@ -101,8 +101,8 @@ tr:last-child td{border:0}
   .repo .soon-pill{padding-inline:5px}
 }
 tr th:first-child{background:var(--pale)}
-tbody tr.ours td{background:#edf4ff;color:#1849a9}
-tbody tr:hover td{background:#f3f6fb}
+#scores tbody tr.ours td{background:#edf4ff;color:#1849a9}
+#scores tbody tr:hover td{background:#f3f6fb}
 u{text-underline-offset:3px}
 pre{font:14px/1.8 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--line);padding:22px;border-radius:15px;margin-top:22px}
 #bib{background:var(--pale)}
