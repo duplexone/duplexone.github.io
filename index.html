@@ -18,12 +18,12 @@
 <meta name="twitter:title" content="DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy">
 <meta name="twitter:description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, live desktop demonstrations and benchmark results.">
 <meta name="twitter:image" content="https://duplexone.github.io/assets/og_preview.png">
-<link rel="icon" href="assets/mark.svg?v=823"><link rel="preload" href="assets/inter.woff2?v=823" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=823"><script defer src="art.js?v=823"></script><script defer src="app.js?v=823"></script>
+<link rel="icon" href="assets/mark.svg?v=824"><link rel="preload" href="assets/inter.woff2?v=824" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=824"><script defer src="art.js?v=824"></script><script defer src="app.js?v=824"></script>
 </head>
 <body>
 <header><div class="nav wrap">
-<a class="brand" href="#top"><img src="assets/mark.svg?v=823" alt="">DuplexOne</a>
+<a class="brand" href="#top"><img src="assets/mark.svg?v=824" alt="">DuplexOne</a>
 <button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav">☰</button>
 <nav id="nav"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
 <button class="repo" data-dialog="code"><i data-icon="code"></i>Code <span class="soon-pill">Soon</span></button>
@@ -34,24 +34,20 @@
 <h1>Duplex<span>One</span></h1>
 <h2>Real-Time Tool and Computer Use<br>with a Single Full-Duplex Policy</h2>
 <p class="by">Cybopal Lab Research Team</p>
-<div class="actions"><a class="primary" href="https://arxiv.org/abs/2612.40869" target="_blank" rel="noopener"><i data-icon="paper"></i>Paper</a><button data-dialog="code"><i data-icon="code"></i>Code <span class="soon-pill">Soon</span></button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Demo Videos</a></div>
+<div class="actions"><a class="primary" href="https://arxiv.org/abs/2612.40869" target="_blank" rel="noopener"><i data-icon="paper"></i>Paper</a><button data-dialog="code"><i data-icon="code"></i>Code <span class="soon-pill">Soon</span></button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Watch Demo</a></div>
 </section>
 <div class="wrap">
 <section aria-label="Desktop demonstrations">
-<div id="demos" class="tabs" role="group" aria-label="Choose a demo">
-<button aria-pressed="true" disabled>In-flight revision</button>
-<button aria-pressed="false" disabled>Streaming follow-ups</button>
-<button aria-pressed="false" disabled>Live refinement</button>
-</div>
+<div id="demos" class="tabs" role="group" aria-label="Choose a demo" hidden></div>
 <div id="video">
 <video controls playsinline preload="metadata" aria-labelledby="demo-title"
-  src="assets/videos/demo1_search_revision.mp4" poster="assets/videos/demo1_poster.jpg"></video>
+  src="assets/videos/duplexone_showcase.mp4?v=824" poster="assets/videos/duplexone_showcase_poster.jpg?v=824"></video>
 </div>
 <div class="demo-info" aria-live="polite">
-<h3 id="demo-title">In-flight search revision in Firefox</h3>
-<p id="demo-description">While Firefox is launching—before any query is entered—the user switches the search target from cats to dogs. DuplexOne updates the pending query in flight without waiting for a new turn.</p>
+<h3 id="demo-title">Live Full-Duplex Desktop &amp; Tool Showcase · 2:03</h3>
+<p id="demo-description">In seven desktop tasks, DuplexOne follows spoken instructions as they change. Jump to a chapter to see how it handles overlapping speech, corrections, and interruptions.</p>
 </div>
-<div id="utterances" role="group" aria-label="Jump to a spoken instruction"></div>
+<div id="utterances" role="group" aria-label="Jump to a showcase chapter"></div>
 </section>
 <div class="stats">
 <div><strong>9.5B</strong>Single streaming policy</div><div class="key-stat"><strong>56.1%</strong>DuplexCUA-Ubuntu SR ↑</div>

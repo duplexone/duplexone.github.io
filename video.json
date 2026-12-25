@@ -1,62 +1,40 @@
 [
   {
-    "id": "search-revision",
-    "tab": "In-flight revision",
-    "title": "In-flight search revision in Firefox",
-    "duration": 18.234,
-    "src": "assets/videos/demo1_search_revision.mp4",
-    "poster": "assets/videos/demo1_poster.jpg",
-    "description": "While Firefox is launching—before any query is entered—the user switches the search target from cats to dogs. DuplexOne updates the pending query in flight without waiting for a new turn.",
-    "utterances": [
+    "id": "showcase",
+    "title": "Live Full-Duplex Desktop & Tool Showcase",
+    "duration": 123.46666666666667,
+    "src": "assets/videos/duplexone_showcase.mp4?v=824",
+    "poster": "assets/videos/duplexone_showcase_poster.jpg?v=824",
+    "description": "In seven desktop tasks, DuplexOne follows spoken instructions as they change. Jump to a chapter to see how it handles overlapping speech, corrections, and interruptions.",
+    "outroStart": 119.66666666666667,
+    "chapters": [
       {
-        "time": 0.26,
-        "text": "Open the browser and search for cute cats."
+        "time": 3.3333333333333335,
+        "text": "Grounded OS Control & Overlap"
       },
       {
-        "time": 7.8,
-        "text": "Actually, let’s look at dogs instead."
-      }
-    ]
-  },
-  {
-    "id": "shopping-list",
-    "tab": "Streaming follow-ups",
-    "title": "Continuous shopping list edit and desktop save",
-    "duration": 23.7,
-    "src": "assets/videos/demo2_shopping_list.mp4",
-    "poster": "assets/videos/demo2_poster.jpg",
-    "description": "The user adds apples to a shopping list, then asks DuplexOne to save the file to the desktop.",
-    "utterances": [
-      {
-        "time": 0.24,
-        "text": "Open a text editor and write down milk and bread."
+        "time": 18.333333333333332,
+        "text": "Mid-Execution Intent Override"
       },
       {
-        "time": 6.88,
-        "text": "Oh, and some apples."
+        "time": 34.03333333333333,
+        "text": "In-Flight Task Augmentation"
       },
       {
-        "time": 13.96,
-        "text": "Okay, then save it in the desktop."
-      }
-    ]
-  },
-  {
-    "id": "wallpaper-refinement",
-    "tab": "Live refinement",
-    "title": "Live wallpaper specification in Settings",
-    "duration": 19.6,
-    "src": "assets/videos/demo3_wallpaper_refinement.mp4",
-    "poster": "assets/videos/demo3_poster.jpg",
-    "description": "DuplexOne opens Background in Ubuntu Settings. The user asks for sunflowers, and DuplexOne selects the matching wallpaper.",
-    "utterances": [
-      {
-        "time": 0.25,
-        "text": "Open Settings and change a wallpaper for me."
+        "time": 57.333333333333336,
+        "text": "Spoken Self-Correction"
       },
       {
-        "time": 12.59,
-        "text": "I want the one with sunflowers."
+        "time": 72.93333333333334,
+        "text": "Live Visual Referent Grounding"
+      },
+      {
+        "time": 92.13333333333334,
+        "text": "Real-Time Operation Abort"
+      },
+      {
+        "time": 106.93333333333334,
+        "text": "Live Appearance Reversal"
       }
     ]
   }

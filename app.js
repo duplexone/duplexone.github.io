@@ -48,23 +48,30 @@ tabs('#methods',figures.map(f=>f[0]),i=>{
   const [title,file,description]=figures[i]
   $('#explain').textContent=description
   $('#figure').alt=title+'. '+description
-  $('#full').href=$('#figure').src='assets/'+file+'.png?v=823'
+  $('#full').href=$('#figure').src='assets/'+file+'.png?v=824'
 })
 // Keep the initial HTML video playable while the manifest loads.
 async function setupDemos(){
   const player=$('#video video'), controls=$('#demos'), cues=$('#utterances')
-  const response=await fetch('video.json?v=823')
+  const response=await fetch('video.json?v=824')
   if(!response.ok)throw new Error('Demo manifest HTTP '+response.status)
   const demos=await response.json()
+  if(!demos.length)return
+  controls.hidden=demos.length<=1
+  const formatTime=value=>{
+    const seconds=Math.round(value)
+    return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+  }
   let active
   function playAt(time){
     player.currentTime=time
     player.play().catch(()=>{}) // Native controls remain available if playback is blocked.
   }
   function highlight(){
-    const time=player.currentTime
-    active.utterances.forEach(({time:start},i,list)=>{
-      const current=time>=start && (!list[i+1] || time<list[i+1].time)
+    const time=player.currentTime + 1e-6 // Account for browser rounding to microseconds.
+    const entries=active.chapters ?? active.utterances
+    entries.forEach(({time:start},i,list)=>{
+      const current=time>=start && time<(list[i+1]?.time ?? active.outroStart ?? Infinity)
       cues.children[i].setAttribute('aria-current',current?'time':'false')
     })
   }
@@ -80,19 +87,20 @@ async function setupDemos(){
       player.src=demo.src
       player.load()
     }
-    $('#demo-title').textContent=demo.title+' · '+Math.round(demo.duration)+' s'
+    const duration=demo.duration>=60 ? formatTime(demo.duration) : Math.round(demo.duration)+' s'
+    $('#demo-title').textContent=demo.title+' · '+duration
     $('#demo-description').textContent=demo.description
-    cues.replaceChildren(...demo.utterances.map(({time,text})=>{
+    const entries=demo.chapters ?? demo.utterances
+    cues.replaceChildren(...entries.map(({time,text})=>{
       const button=document.createElement('button'), stamp=document.createElement('b')
-      const seconds=Math.round(time)
-      stamp.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
-      button.append(stamp,'“'+text+'”')
+      stamp.textContent=formatTime(time)
+      button.append(stamp,demo.chapters ? text : '“'+text+'”')
       button.onclick=()=>playAt(time)
       return button
     }))
     highlight()
   }
-  controls.replaceChildren(...demos.map(demo=>{
+  if(!controls.hidden)controls.replaceChildren(...demos.map(demo=>{
     const button=document.createElement('button')
     button.dataset.demo=demo.id
     button.textContent=demo.tab
@@ -102,6 +110,7 @@ async function setupDemos(){
   select(demos[0])
   player.addEventListener('timeupdate',highlight)
   player.addEventListener('seeked',highlight)
+  player.addEventListener('ended',highlight)
 }
 setupDemos().catch(error=>{
   $('#demos').hidden=true
