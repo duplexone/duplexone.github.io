@@ -40,20 +40,20 @@ function tabs(id,labels,render){
   select(0);return select
 }
 const figures=[
-  ['Architecture','F1_architecture','Each second, the policy reads incoming audio, available screen frames and returned tool results. Two output streams carry spoken words and structured actions. Listening continues while a tool runs.'],
-  ['Streaming timeline','F2_streaming_timeline','Speech, screenshots and executor feedback share a timeline. In this example the agent waits through a pause, clicks A, then uses a fresh screen observation to change the selection to B.'],
+  ['Architecture','F1_architecture','Each second, the policy reads incoming audio, available screen frames and returned tool results, then selects one control mode—listen, speak, delegate or act—on a single shared token stream. Listening continues while tools or GUI actions run.'],
+  ['Streaming timeline','F2_streaming_timeline','Speech, screenshots and executor feedback share a 1 Hz timeline. The policy holds listen through a mid-prompt pause, dispatches CLICK(A), waits for the updated screenshot after a mid-flight revision, then issues CLICK(B) and returns to silent listening.'],
   ['Training','F3_training_pipeline','Training aligns audio, visual observations and actions by time. Agentic supervised fine-tuning teaches tools and GUI actions. Full-duplex fine-tuning introduces timed revisions, then online reinforcement learning uses live desktop outcomes.']
 ]
 tabs('#methods',figures.map(f=>f[0]),i=>{
   const [title,file,description]=figures[i]
   $('#explain').textContent=description
   $('#figure').alt=title+'. '+description
-  $('#full').href=$('#figure').src='assets/'+file+'.png?v=819'
+  $('#full').href=$('#figure').src='assets/'+file+'.png?v=820'
 })
 // Keep the initial HTML video playable while the manifest loads.
 async function setupDemos(){
   const player=$('#video video'), controls=$('#demos'), cues=$('#utterances')
-  const response=await fetch('video.json?v=819')
+  const response=await fetch('video.json?v=820')
   if(!response.ok)throw new Error('Demo manifest HTTP '+response.status)
   const demos=await response.json()
   let active
@@ -112,8 +112,8 @@ setupDemos().catch(error=>{
 const benchmarks=[
   {
     title:'DuplexCUA-Ubuntu',
-    description:'Controlled real-time desktop evaluation on DuplexCUA-Ubuntu (N = 834 bilingual live-Ubuntu episodes, with 833 valid episodes for Duopra + GUI-Owl-1.5-8B-Instruct).',
-    takeaway:'DuplexOne RL (9.5B) ranks first with <span>56.1% overall success (Overall SR ↑)</span>, <span>55.7% full-duplex success (96.7% retention)</span>, and a <span>13.8 s median completion latency (Completion ↓)</span>—2.3–3.9× faster than 11.6B–19.0B cascade and FG–BG baselines.',
+    description:'Complementing the sister benchmark <a href="https://arxiv.org/abs/2612.32416" target="_blank" rel="noopener">DuplexCUA-Bench ↗</a> (Web and macOS over accessibility trees), DuplexCUA-Ubuntu evaluates screenshot-only, pixel-level desktop collaboration across 834 bilingual live-Ubuntu episodes (833 valid for Duopra + GUI-Owl-1.5-8B-Instruct).',
+    takeaway:'DuplexOne RL (9.5B) ranks first in <span>overall success (56.1% Overall SR ↑)</span> and <span>full-duplex success (55.7% FD SR ↑, 96.7% retention)</span>, while completing tasks in <span>13.8 s (median Completion ↓)</span>—2.3–3.9× faster than 11.6B–19.0B cascade and FG–BG baselines.',
     headers:['Paradigm','System','Params','Standard ↑','Disfluent Opening ↑','Mid-Exec. Interrupt. ↑','Interf. ↑','FD SR ↑','Ret. ↑','Overall (SR, %) ↑','Start (P50 / P90, s) ↓','Completion (P50 / P90, s) ↓'],
     core:[9,11],
     groups:[{rows:[
@@ -172,22 +172,67 @@ const benchmarks=[
       '<sup>*</sup> Offline chat provides the complete recording and tool schemas in one prompt. <sup>§</sup> Third-party reruns streamed audio in chunks without turn boundaries, yielding 1.0% and 4.7% Pass@1.',
       '<sup>†</sup> MiniCPM-o 5.5 was a concurrent 35B-A3B MoE API release. Its weights were unavailable at evaluation time. Only Pass@1 was reported.'
     ]
+  },
+  {
+    title: 'Full-Duplex-Bench v1.5',
+    description: 'Overlap discrimination on Full-Duplex-Bench v1.5 (N = 498 clean/overlap session pairs: Interrupt n = 200, Backchannel n = 98, Background n = 100, Side talk n = 100).',
+    takeaway: 'Among reproduced open-weight streaming systems, DuplexOne RL and DuplexOne SFT rank first and second with <span>82.00% and 79.00% Overall ↑</span>, with DuplexOne RL exceeding published scores for GPT-Live-1 (80.10%) and Gemini 4 Live (49.30%).',
+    headers: ['Model','Interrupt ↑','Backchannel ↑','Background ↑','Side talk ↑','Overall (%) ↑'],
+    core:[5],
+    groups:[{name:'Published results',rows:[
+      ["GPT-Live-1", "—", "—", "—", "—", "80.10"],
+      ["Nova Sonic", "24", "98", "98", "90", "77.50"],
+      ["Doubao-Seed-Realtime-1.0", "—", "—", "—", "—", "61.30"],
+      ["Gemini 4 Live", "—", "—", "—", "—", "49.30"],
+      ["Qwen3.8-Omni-Flash-Realtime", "—", "—", "—", "—", "39.30"],
+      ["GPT-4o Realtime", "78", "70", "4", "2", "38.50"],
+      ["Seeduplex", "68.00", "97.96", "29.00", "5.00", "49.99"],
+      ["Qwen-Audio-3.1-Live", "94.50", "96.94", "53.00", "53.00", "74.36"],
+      ["Moshi-7B", "50", "6", "7", "19", "20.50"],
+      ["Freeze-Omni", "72", "80", "25", "25", "50.50"],
+      ["Realtime-Venus-Omni", "80.33", "85.03", "85.67", "64.33", "78.84"],
+      ["Sage-Interaction", "83.00", "96.94", "82.00", "61.00", "80.74"],
+      ["MiniCPM-o 4.5 (via Sage)", "68.17", "96.94", "63.33", "49.00", "69.36"],
+      ["MiniCPM-o 4.5 (via Venus)", "60", "95", "82", "79", "79.00"],
+      ["Duopra", "66.0", "96.3", "71.0", "52.0", "71.33"],
+      ["MiniCPM-o 5.5 (35B-A3B, API)<sup>†</sup>", "—", "—", "—", "—", "88.30"]
+    ]},{name:'Reproduced results',rows:[
+      ["Moshi-7B", "55.00", "13.27", "12.00", "25.00", "26.32"],
+      ["Freeze-Omni", "<u>85.50</u>", "80.61", "11.00", "26.00", "50.78"],
+      ["BayLing-Duplex", "0.00", "<strong>100.00</strong>", "<strong>97.00</strong>", "<strong>95.00</strong>", "73.00"],
+      ["Realtime-Venus-Omni", "62.00", "71.43", "61.00", "49.00", "60.86"],
+      ["Sage-Interaction", "68.50", "91.84", "69.00", "58.00", "71.83"],
+      ["Gander", "51.00", "97.96", "61.00", "63.00", "68.24"],
+      ["MiniCPM-o 4.5", "81.50", "97.96", "64.00", "34.00", "69.36"],
+      ["NemotronLabs VoiceChat-11B", "30.50", "96.94", "67.00", "78.00", "68.11"],
+      ["AmphionLive-1.0-9B", "<strong>88.00</strong>", "<u>98.98</u>", "16.00", "2.00", "51.25"],
+      ["Duopra", "80.00", "97.96", "48.00", "22.00", "61.99"],
+      ["DuplexOne SFT", "70.00", "<strong>100.00</strong>", "64.00", "<u>82.00</u>", "<u>79.00</u>"],
+      ["DuplexOne RL", "77.00", "<strong>100.00</strong>", "<u>70.00</u>", "81.00", "<strong>82.00</strong>"]
+    ]}],
+    notes:[
+      'Interrupt measures how often the system responds to a directed interruption (RESPOND ↑). Backchannel, Background and Side talk measure how often it continues speaking through non-directed overlaps (RESUME ↑). False takeovers and silent stalls both count as errors.',
+      'Overall is the equally weighted mean accuracy across the four conditions. All reproduced systems used identical streaming replay and Qwen3.8-27B judging.',
+      '<sup>†</sup> MiniCPM-o 5.5 was a concurrent 35B-A3B MoE API release. Its weights were unavailable at evaluation time. Only the four-condition average was reported.'
+    ]
   }
 ]
 
 function renderBenchmark({title,description,takeaway,headers,core,groups,notes}){
+  const modelColumn=headers[0]==='Paradigm'?1:0
+  const layout=modelColumn?'has-paradigm':'single-col'
   const cells=(values,tag)=>values.map((value,i)=>
     '<'+tag+(core.includes(i)?' class="core-metric"':'')+'>'+value+'</'+tag+'>'
   ).join('')
   const bodies=groups.map(({name,rows})=>{
     const label=name?'<tr class="group"><th scope="rowgroup" colspan="'+headers.length+'"><span>'+name+'</span></th></tr>':''
     return '<tbody>'+label+rows.map(row=>
-      '<tr'+(row[1].startsWith('DuplexOne ')?' class="ours"':'')+'>'+cells(row,'td')+'</tr>'
+      '<tr'+(row[modelColumn].startsWith('DuplexOne ')?' class="ours"':'')+'>'+cells(row,'td')+'</tr>'
     ).join('')+'</tbody>'
   }).join('')
   $('#scores').innerHTML='<h3>'+title+'</h3><p>'+description+'</p><p class="takeaway">'+takeaway+'</p>'+
     '<div class="scroll" tabindex="0" role="region" aria-label="'+title+' results">'+
-    '<table class="'+(groups.length===1?'desktop':'spoken')+'" aria-label="'+title+'"><thead><tr>'+
+    '<table class="'+layout+(groups.length===1?' desktop':'')+'" aria-label="'+title+'"><thead><tr>'+
     cells(headers,'th')+'</tr></thead>'+bodies+'</table></div>'+
     notes.map(note=>'<p class="protocol">'+note+'</p>').join('')
 }

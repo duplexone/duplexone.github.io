@@ -1,12 +1,12 @@
 [
   {
     "id": "search-revision",
-    "tab": "Mid-task revision",
+    "tab": "In-flight revision",
     "title": "In-flight search revision in Firefox",
     "duration": 18.234,
     "src": "assets/videos/demo1_search_revision.mp4",
     "poster": "assets/videos/demo1_poster.jpg",
-    "description": "The user asks for cute cats, then changes the request while Firefox opens. DuplexOne searches for cute dogs.",
+    "description": "While Firefox is launching—before any query is entered—the user switches the search target from cats to dogs. DuplexOne updates the pending query in flight without waiting for a new turn.",
     "utterances": [
       {
         "time": 0.26,

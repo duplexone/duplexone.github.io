@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(assets/inter.woff2?v=819);font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter.woff2?v=820);font-weight:100 900;font-display:swap}
 :root{--blue:#225fed;--ink:#101929;--gray:#526078;--line:#dfe5ef;--pale:#f5f8fc}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
@@ -20,7 +20,8 @@ nav a{color:#465167}
 .menu{display:none}
 .repo,.actions>*,#copy{font-weight:550;border:1px solid var(--line);border-radius:40px;font-size:14px;padding:10px 19px;gap:8px;line-height:1.5;color:var(--ink);background:white;box-shadow:0 2px 4px #14204008}
 .repo{font-size:13px;padding:7px 15px}
-.repo span{font-size:16px}
+.soon-pill{font-size:10px;line-height:1.6;font-weight:620;letter-spacing:.02em;padding:1px 7px;border-radius:20px;background:#eaf1ff;color:#174db2}
+.primary .soon-pill{background:#ffffff26;color:white}
 .actions .primary{background:var(--ink);color:white;border-color:var(--ink)}
 .actions>*:hover,.repo:hover,#copy:hover{box-shadow:0 3px 12px #1625501c;border-color:#96b6ff;color:var(--blue)}
 .actions .primary:hover{color:white;background:var(--blue)}
@@ -74,22 +75,30 @@ table{border-spacing:0;width:100%;text-align:right;font-size:14px;font-variant-n
 th,td{padding:12px 13px;border-bottom:1px solid #e9eef4}
 th{font-size:12px;font-weight:570;background:var(--pale);color:#455571}
 tr:last-child td{border:0}
-tr>*:nth-child(-n+2){text-align:left}
-tr>*:nth-child(2){position:sticky;left:0;white-space:normal;min-width:205px;max-width:255px;overflow-wrap:break-word;border-right:1px solid var(--line)}
-td:nth-child(2){background:white;font-weight:530}
+.has-paradigm tr>*:first-child,.group th{text-align:left}
+#scores .has-paradigm tr>*:first-child{white-space:nowrap}
+.single-col tr:not(.group)>:first-child,.has-paradigm tr>*:nth-child(2){text-align:left}
+.single-col tr:not(.group)>:first-child,.has-paradigm tr>*:nth-child(2){position:sticky;left:0;white-space:normal;min-width:205px;max-width:255px;overflow-wrap:break-word;border-right:1px solid var(--line)}
+.single-col td:first-child,.has-paradigm td:nth-child(2){background:white;font-weight:530}
 #scores .group th{min-width:0;padding:10px 13px;color:#174db2;background:#eaf1ff;font-weight:650;white-space:nowrap;max-width:none}
 .group span{position:sticky;left:12px}
 #scores thead th{white-space:normal;line-height:1.4;min-width:74px}
-#scores thead th:nth-child(2){min-width:205px}
+#scores .has-paradigm thead th:nth-child(2),#scores .single-col thead th:first-child{min-width:205px}
 #scores .desktop th:nth-last-child(-n+2){min-width:135px}
 #scores .desktop th:nth-child(6),#scores .desktop th:nth-child(5){min-width:112px}
 #scores .protocol{font-size:13px;margin-top:6px}
 #scores sup{line-height:0}
 @media(max-width:700px){
-  #scores tr>*:nth-child(2){min-width:135px;max-width:145px}
-  #scores thead th:nth-child(2){min-width:135px}
-  #tables{display:grid;grid-template-columns:1fr 1fr}
-  #tables button{height:100%;padding-inline:5px}
+  #scores .has-paradigm tr>*:nth-child(2),#scores .single-col tr:not(.group)>:first-child{min-width:135px;max-width:145px;overflow-wrap:anywhere}
+  #tables{display:flex;flex-wrap:wrap}
+  #tables button{flex:1 1 155px;min-height:42px;padding:8px 6px}
+  .repo{gap:5px}
+}
+@media(max-width:540px){
+  #tables button:first-child{flex-basis:100%}
+  #tables button{flex-basis:40%}
+  .actions button{gap:5px}
+  .repo .soon-pill{padding-inline:5px}
 }
 tr th:first-child{background:var(--pale)}
 tbody tr.ours td{background:#edf4ff;color:#1849a9}

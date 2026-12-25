@@ -4,15 +4,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy</title>
 <meta name="description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, live desktop demonstrations and benchmark results.">
-<link rel="icon" href="assets/mark.svg?v=819"><link rel="preload" href="assets/inter.woff2?v=819" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=819"><script defer src="art.js?v=819"></script><script defer src="app.js?v=819"></script>
+<link rel="canonical" href="https://duplexone.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DuplexOne">
+<meta property="og:url" content="https://duplexone.github.io/">
+<meta property="og:title" content="DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy">
+<meta property="og:description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, live desktop demonstrations and benchmark results.">
+<meta property="og:image" content="https://duplexone.github.io/assets/og_preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DuplexOne · Real-Time Tool and Computer Use with a Single Full-Duplex Policy">
+<meta name="twitter:description" content="A single streaming policy listens, speaks, calls tools and controls a live desktop. Explore DuplexOne’s method, live desktop demonstrations and benchmark results.">
+<meta name="twitter:image" content="https://duplexone.github.io/assets/og_preview.png">
+<link rel="icon" href="assets/mark.svg?v=820"><link rel="preload" href="assets/inter.woff2?v=820" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=820"><script defer src="art.js?v=820"></script><script defer src="app.js?v=820"></script>
 </head>
 <body>
 <header><div class="nav wrap">
-<a class="brand" href="#top"><img src="assets/mark.svg?v=819" alt="">DuplexOne</a>
+<a class="brand" href="#top"><img src="assets/mark.svg?v=820" alt="">DuplexOne</a>
 <button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav">☰</button>
 <nav id="nav"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
-<button class="repo" data-dialog="code"><i data-icon="code"></i>Code <span>↗</span></button>
+<button class="repo" data-dialog="code"><i data-icon="code"></i>Code <span class="soon-pill">Soon</span></button>
 </div></header>
 <main id="top">
 <section class="hero">
@@ -20,12 +34,12 @@
 <h1>Duplex<span>One</span></h1>
 <h2>Real-Time Tool and Computer Use<br>with a Single Full-Duplex Policy</h2>
 <p class="by">DuplexOne Team <span>·</span> CyboPal Lab</p>
-<div class="actions"><button class="primary" data-dialog="paper"><i data-icon="paper"></i>Paper</button><button data-dialog="code"><i data-icon="code"></i>Code</button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Demo Videos</a></div>
+<div class="actions"><button class="primary" data-dialog="paper"><i data-icon="paper"></i>Paper <span class="soon-pill">Soon</span></button><button data-dialog="code"><i data-icon="code"></i>Code <span class="soon-pill">Soon</span></button><a href="#results" id="bench"><i data-icon="desktop"></i>DuplexCUA-Ubuntu</a><a href="#video"><i data-icon="play"></i>Demo Videos</a></div>
 </section>
 <div class="wrap">
 <section aria-label="Desktop demonstrations">
 <div id="demos" class="tabs" role="group" aria-label="Choose a demo">
-<button aria-pressed="true" disabled>Mid-task revision</button>
+<button aria-pressed="true" disabled>In-flight revision</button>
 <button aria-pressed="false" disabled>Streaming follow-ups</button>
 <button aria-pressed="false" disabled>Live refinement</button>
 </div>
@@ -35,7 +49,7 @@
 </div>
 <div class="demo-info" aria-live="polite">
 <h3 id="demo-title">In-flight search revision in Firefox</h3>
-<p id="demo-description"></p>
+<p id="demo-description">While Firefox is launching—before any query is entered—the user switches the search target from cats to dogs. DuplexOne updates the pending query in flight without waiting for a new turn.</p>
 </div>
 <div id="utterances" role="group" aria-label="Jump to a spoken instruction"></div>
 </section>
@@ -49,7 +63,7 @@
 <p class="lead">A user says “Select A,” then “Wait, make it B.” The agent needs to hear the correction, see what changed on screen and revise its next action while the conversation continues.</p>
 <div class="cards">
 <article><div class="diagram"><b>Listen</b>→<b>Plan</b>→<b>Act</b></div><h3>Turn-based</h3><p>The agent waits for an utterance to end. A new instruction may have to wait for the next turn.</p></article>
-<article><div class="diagram"><b>Voice</b>⇄<b>GUI agent</b></div><h3>Separate agents</h3><p>A cascade passes transcripts to a planner. A foreground agent such as <a href="https://cychen2003.github.io/duopra/">Duopra</a> can keep listening, but must relay changes to a separate worker.</p></article>
+<article><div class="diagram"><b>Voice</b>⇄<b>GUI agent</b></div><h3>Separate agents</h3><p>A turn-based cascade passes transcripts to a planner. In FG–BG mode, a streaming voice frontend such as <a href="https://cychen2003.github.io/duopra/">Duopra</a> or Gander keeps listening, but must relay changes to a separate worker.</p></article>
 <article><div class="diagram"><b>Audio + screen</b>→<b>One policy</b></div><h3>DuplexOne</h3><p>One model continuously processes speech and screen updates. It can speak, call a tool, click or stop on the same decision clock.</p></article>
 </div></div></section>
 <section class="wrap block" id="method"><small>Method</small><h2>One decision every second</h2>
@@ -70,7 +84,18 @@
 </main>
 <footer class="wrap"><span>DuplexOne Team · CyboPal Lab</span><a href="#top">Back to top ↑</a></footer>
 <dialog><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-<template id="paper"><small>Technical report</small><h3>DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy</h3><p>DuplexOne combines full-duplex speech, live screen perception, tool calls and desktop control in a single streaming model. On 834 bilingual desktop tasks, online reinforcement learning raises success from 47.7% to 56.1% on DuplexCUA-Ubuntu. The agent retains 96.7% of its standard task performance under full-duplex conditions.</p><p>Full PDF forthcoming.</p><a href="#method">Explore the method →</a></template>
-<template id="code"><small>Code preview</small><h3>Running DuplexOne</h3><p>The release includes a local web demo and evaluation entry points for DuplexCUA-Ubuntu and Full-Duplex-Bench v3. The public repository link is pending.</p><pre>python web.py --model "$MODEL" --assets "$ASSETS"
-python eval.py --help</pre><a href="#results">View evaluation results →</a></template>
+<template id="paper">
+<small>Technical report · Coming soon</small>
+<h3>DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy</h3>
+<p>DuplexOne RL achieves 56.1% overall success on DuplexCUA-Ubuntu and retains 96.7% of its standard success rate under full-duplex conditions.</p>
+<p>On Full-Duplex-Bench v3, DuplexOne SFT and RL reach 56% and 55% Pass@1, respectively. On Full-Duplex-Bench v1.5, RL reaches 82.00% overlap discrimination accuracy.</p>
+<p>The public PDF link will be posted here upon release.</p>
+<a href="#method">Explore the method →</a>
+</template>
+<template id="code">
+<small>Code &amp; Weights · Coming soon</small>
+<h3>Open-Source Release</h3>
+<p>We are preparing the public repository for release, including open weights for DuplexOne (RL), the interactive live demo, and the DuplexCUA-Ubuntu benchmark tasks, workspace assets, state probes, and streaming evaluation suite.</p>
+<a href="#results">Explore benchmark results →</a>
+</template>
 </body></html>
